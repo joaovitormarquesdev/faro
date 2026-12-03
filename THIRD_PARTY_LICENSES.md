@@ -2,7 +2,7 @@
 
 ## painel-crm-sites
 
-O arquivo `src/lib/contrato/modelo.ts` foi copiado sem mudanças do [painel-crm-sites](https://github.com/d1g4odev/painel-crm-sites). A ideia dos campos de clientes e sites e as regras de endereço vieram do mesmo projeto.
+O arquivo `src/lib/contrato/modelo.ts` foi copiado do [painel-crm-sites](https://github.com/d1g4odev/painel-crm-sites) e depois adaptado (CNPJ alfanumérico). A ideia dos campos de clientes e sites e as regras de endereço vieram do mesmo projeto.
 
 ```
 MIT License

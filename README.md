@@ -9,7 +9,7 @@
 
 Acha o negócio, gera a prévia, conversa no WhatsApp, rastreia o clique e cobra. Grátis, aberto e com as suas próprias contas.
 
-[![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-22c55e?style=flat-square)](./LICENSE)
+[![Licença AGPL-3.0](https://img.shields.io/badge/licen%C3%A7a-AGPL--3.0-22c55e?style=flat-square)](./LICENSE)
 [![Node 20.19+](https://img.shields.io/badge/node-20.19%2B-3b82f6?style=flat-square&logo=node.js&logoColor=white)](https://nodejs.org)
 [![Next.js 16](https://img.shields.io/badge/next.js-16-111111?style=flat-square&logo=nextdotjs&logoColor=white)](https://nextjs.org)
 [![React 19](https://img.shields.io/badge/react-19-4f46e5?style=flat-square&logo=react&logoColor=white)](https://react.dev)
@@ -236,9 +236,15 @@ skills/            skills que entram na instalação
 
 ## Projeto
 
-Garimpo é desenvolvido por [Matheus Mongarde](https://github.com/matheusmongarde). MIT: use, mude, venda o seu serviço com ele.
+Este repositório é um fork do [Garimpo](https://github.com/matheusmongarde/garimpo), criado por [Matheus Mongarde](https://github.com/matheusmongarde). O fork é mantido por [João Vitor Marques](https://github.com/joaovitormarquesdev) e acrescenta o pós-venda (clientes e sites), o monitoramento dos sites e o controle da janela do Chromium do Rastro.
 
-Código de terceiros: o pós-venda (clientes e sites) reaproveita partes do [painel-crm-sites](https://github.com/d1g4odev/painel-crm-sites), também MIT. Veja [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
+### Licença
+
+- **Este fork:** [AGPL-3.0](LICENSE). Quem usar, mudar ou oferecer o sistema como serviço pela internet precisa publicar o código, também como AGPL-3.0.
+- **Código original do Garimpo:** continua sob a [licença MIT](LICENSE-MIT), com o aviso de copyright do Matheus. Quem quiser só a versão MIT pode usar o [repositório original](https://github.com/matheusmongarde/garimpo).
+- **Uso comercial sem as regras da AGPL** (por exemplo, código fechado): é possível com outra licença, combinada caso a caso. Fale comigo pelo [GitHub](https://github.com/joaovitormarquesdev).
+
+Código de terceiros: o pós-venda reaproveita partes do [painel-crm-sites](https://github.com/d1g4odev/painel-crm-sites) (MIT). Veja [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
 
 ### Agradecimentos
 
