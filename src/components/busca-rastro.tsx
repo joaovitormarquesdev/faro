@@ -32,7 +32,7 @@ function Carregando() {
   return (
     <div className="entra mt-8" aria-live="polite">
       <div className="caixa hachura flex items-center gap-5 p-5">
-        <Mascote tamanho={72} estado="working" />
+        <Mascote tamanho={72} estado="working" ladrilho />
         <div>
           <p className="display text-[18px]">Farejando no Google Maps…</p>
           <p className="mt-1 text-[14px] text-tinta-3">Todas as fontes ligadas procuram juntas e os repetidos viram um só. As APIs respondem em segundos; o Rastro percorre o Maps como uma pessoa e pode levar até 3 min.</p>

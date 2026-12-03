@@ -26,6 +26,19 @@ Acha o negócio, gera a prévia, conversa no WhatsApp, rastreia o clique e cobra
 
 > **Faro** começou como um fork do [Garimpo](https://github.com/matheusmongarde/garimpo), do [Matheus Mongarde](https://github.com/matheusmongarde). Obrigado pela base, Matheus! Daqui em diante, o Faro segue o próprio caminho: pós-venda, monitoramento dos sites dos clientes e o que mais vier.
 
+## Como ele é
+
+> Prints com dados fictícios, só para mostrar as telas.
+
+| | |
+|---|---|
+| ![Visão geral](docs/prints/visao-geral.png) | ![Esteira](docs/prints/esteira.png) |
+| **Visão geral:** o que entrou na semana, quanto fechou e quem respondeu. | **Esteira:** cada negócio anda sozinho de etapa, do Encontrado ao Fechado. |
+| ![Rastro](docs/prints/rastro.png) | ![Oportunidades](docs/prints/oportunidades.png) |
+| **Rastro:** busca no Google Maps com várias fontes juntas. | **Oportunidades:** tudo o que já foi farejado, no mapa. |
+| ![Clientes](docs/prints/clientes.png) | ![Sites](docs/prints/sites.png) |
+| **Clientes:** quem já comprou, com mensalidade e sites. | **Sites:** se os sites dos clientes estão no ar e quanto demoram. |
+
 ## Instalação rápida
 
 Precisa do [Node.js 20.19+](https://nodejs.org) (Mac, Windows ou Linux).
@@ -47,7 +60,7 @@ Abra **http://localhost:3000**. A primeira tela cria a sua conta (nome, e-mail, 
 ## Atualizações
 
 - **03/12/2026 · Faro v0.4: nome novo, pós-venda e monitoramento.**
-  - **Faro:** nome, logo e mascote novos (uma raposa: faro para achar cliente). O banco antigo `dados/garimpo.db` vira `dados/faro.db` sozinho.
+  - **Faro:** nome, logo e mascote novos (uma raposa branca: faro para achar cliente; os olhos piscam e seguem o mouse). O banco antigo `dados/garimpo.db` vira `dados/faro.db` sozinho.
   - **Clientes:** negócio fechado vira cliente, com ficha, sites, mensalidade e anotações.
   - **Monitoramento:** o Faro testa se os sites dos clientes estão no ar, com teste automático opcional a cada 5 minutos.
   - **Janela do Chromium:** mostre ou esconda o Rastro em Conexões → Rastro, e abra a janela para resolver um captcha.

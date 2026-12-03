@@ -7,14 +7,14 @@ import { useEffect, useRef } from "react";
 import definicao from "../../marca/mascote.json";
 
 /**
- * O mascote do Faro: uma raposa dourada (faro de quem acha cliente), feita com o Open Bot
+ * O mascote do Faro: uma raposa branca (faro de quem acha cliente), feita com o Open Bot
  * Avatar (github.com/DominikScholz/open-bot-avatar). Pisca, olha para o
  * mouse e muda de humor conforme o que o sistema está fazendo.
  */
 
 const validada = validateAvatar(definicao);
 const RAPOSA = (validada.ok ? validada.value : definicao) as AvatarDefinition;
-export const OURO = "#e9b43c";
+export const COR = "#F4F4F2";
 
 export type EstadoMascote = "idle" | "thinking" | "working" | "waiting" | "blocked" | "done";
 
@@ -39,7 +39,7 @@ export function Mascote({
 
   useEffect(() => {
     if (!host.current) return;
-    avatar.current = mountAvatar(host.current, { definition: RAPOSA, color: OURO, eyeColor: "#151515", followPointer: seguir, state: estado, mood: humor, depth: 7, label: "" });
+    avatar.current = mountAvatar(host.current, { definition: RAPOSA, color: COR, eyeColor: "#151515", followPointer: seguir, state: estado, mood: humor, depth: 7, label: "" });
     return () => {
       avatar.current?.destroy();
       avatar.current = null;
@@ -55,7 +55,7 @@ export function Mascote({
   if (!ladrilho) return <span className={`inline-grid shrink-0 place-items-center ${className}`}>{miolo}</span>;
   return (
     <span
-      className={`inline-grid shrink-0 place-items-center bg-[linear-gradient(135deg,#2b313b,#0f1217)] ${className}`}
+      className={`inline-grid shrink-0 place-items-center bg-[linear-gradient(135deg,#2b2b2b,#050505)] ${className}`}
       style={{ width: tamanho, height: tamanho, borderRadius: tamanho * 0.26 }}
     >
       {miolo}

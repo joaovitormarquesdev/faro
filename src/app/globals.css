@@ -782,3 +782,4 @@ html.sem-transicao *::after {
   100% { transform: translateY(-18px) translateX(3px) scaleY(1.1); opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .cafe-vapor { animation: none; opacity: 0.5; } }
+

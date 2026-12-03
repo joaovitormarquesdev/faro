@@ -10,7 +10,7 @@ export const NOVIDADES: Novidade[] = [
     data: "2026-12-03",
     titulo: "Agora é Faro: pós-venda, monitoramento e nome novo",
     itens: [
-      "Nome, logo e mascote novos. O Faro começou como fork do Garimpo, do Matheus Mongarde.",
+      "Nome, logo e mascote novos: uma raposa branca que pisca e segue o mouse com os olhos. O Faro começou como fork do Garimpo, do Matheus Mongarde.",
       "Clientes: negócio fechado vira cliente, com ficha, sites, mensalidade e anotações.",
       "Monitoramento: o Faro testa se os sites dos clientes estão no ar, com teste automático opcional.",
       "Janela do Chromium: mostre ou esconda o Rastro em Conexões → Rastro.",
