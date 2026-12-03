@@ -40,7 +40,9 @@ export async function guardarEvento(slug: string, corpo: unknown) {
   if (!TIPOS.has(tipo) || !sessao || !/^[a-z0-9]+$/i.test(sessao)) return false;
   const p = await db.previa.findUnique({ where: { slug }, select: { id: true, status: true, expiraEm: true } });
   if (!p || p.status === "DESCARTADA" || p.expiraEm < new Date()) return false;
+  // Teto por visita e por prévia: a rota é pública e cada "visita" nova é só um id inventado.
   if ((await db.eventoPrevia.count({ where: { sessao } })) >= 400) return false;
+  if ((await db.eventoPrevia.count({ where: { previaId: p.id } })) >= 20_000) return false;
   // Rolagem e saída: um por visita (o último vale).
   if (tipo === "ROLAGEM" || tipo === "SAIU") await db.eventoPrevia.deleteMany({ where: { sessao, tipo } });
   await db.eventoPrevia.create({

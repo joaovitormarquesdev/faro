@@ -96,16 +96,15 @@ async function publicar(cfg: Cfg, branch: string, arquivos: Arquivo[], mensagem:
   return d.corpo.result.aliases?.[0] || `https://${branchDoSlug(branch)}.${projeto.subdomain || `${cfg.projeto}.pages.dev`}`;
 }
 
-/** Nome de branch que vira subdomínio: minúsculas, números e hífen, até 28 caracteres. */
-function branchDoSlug(slug: string) {
-  return (
-    slug
-      .toLowerCase()
-      .replace(/[^a-z0-9-]+/g, "-")
-      .replace(/^-+|-+$/g, "")
-      .slice(0, 28)
-      .replace(/-+$/g, "") || "previa"
-  );
+/**
+ * Nome de branch que vira subdomínio: minúsculas, números e hífen, até 28 caracteres.
+ * Corta o nome, nunca o sufixo aleatório do slug: sem ele, duas prévias do mesmo negócio caem no mesmo endereço.
+ */
+export function branchDoSlug(slug: string) {
+  const limpo = slug.toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-+|-+$/g, "") || "previa";
+  if (limpo.length <= 28) return limpo;
+  const fim = limpo.includes("-") ? limpo.slice(limpo.lastIndexOf("-")).slice(0, 12) : "";
+  return limpo.slice(0, 28 - fim.length).replace(/-+$/g, "") + fim;
 }
 
 /** Endereço público do painel (https), se houver: sem ele a prévia no Cloudflare não tem para onde avisar. */
