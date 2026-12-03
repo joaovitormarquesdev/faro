@@ -166,6 +166,11 @@ export async function salvarConversa(c: Partial<ConfigConversa>) {
 
 export type ConfigGeral = { nomeSistema: string; appUrl: string; validadePreviaDias: number };
 export const GERAL_PADRAO: ConfigGeral = { nomeSistema: "Garimpo", appUrl: "", validadePreviaDias: 30 };
+/**
+ * Monitoramento dos sites: opcional, como Rastro, WhatsApp e voz. Liga no `npm run setup`
+ * (gera MONITOR_TOKEN no .env); sem o token não há tela Sites, status na ficha nem testes.
+ */
+export const monitoramentoLigado = async () => !!process.env.MONITOR_TOKEN?.trim();
 export const configGeral = () => lerJson("geral", GERAL_PADRAO);
 export const configOferta = async () => ({ ...OFERTA_PADRAO, ...(await lerJson("oferta", OFERTA_PADRAO)) });
 export const salvarOferta = (o: Oferta) => gravar("oferta", JSON.stringify(o));

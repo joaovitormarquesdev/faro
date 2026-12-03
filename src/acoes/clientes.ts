@@ -5,7 +5,9 @@ import { redirect } from "next/navigation";
 
 import type { Resultado } from "@/components/cliente";
 import { adicionarSite, anotarCliente, apagarClienteDe, clienteDeNegocio, criarCliente, editarClienteDados, editarSite, ErroCliente, removerSite } from "@/lib/clientes";
+import { monitoramentoLigado } from "@/lib/config";
 import { db } from "@/lib/db";
+import { testarSite } from "@/lib/monitor";
 import { exigirUsuario } from "@/lib/sessao";
 
 const eu = async () => {
@@ -85,7 +87,7 @@ export async function novoSite(clienteId: string, _: Resultado, f: FormData): Pr
   const autor = await eu();
   try {
     // checkbox desmarcado não vem no FormData: manda "" para virar false.
-    await adicionarSite(clienteId, campos(f), autor);
+    await adicionarSite(clienteId, { monitorar: "", ...campos(f) }, autor);
     revalidatePath(`/clientes/${clienteId}`);
     return { ok: true, mensagem: "Site cadastrado." };
   } catch (e) {
@@ -103,7 +105,7 @@ export async function apagarSite(siteId: string) {
 export async function mudarSite(siteId: string, _: Resultado, f: FormData): Promise<Resultado> {
   const autor = await eu();
   try {
-    const s = await editarSite(siteId, campos(f), autor);
+    const s = await editarSite(siteId, { monitorar: "", ...campos(f) }, autor);
     revalidatePath(`/clientes/${s.clienteId}`);
     return { ok: true, mensagem: "Site salvo." };
   } catch (e) {
@@ -111,4 +113,17 @@ export async function mudarSite(siteId: string, _: Resultado, f: FormData): Prom
   }
 }
 
+/** Botão "Testar agora" (BotaoTestar/testarSite do painel-crm-sites). */
+export async function testarAgora(siteId: string, _: Resultado): Promise<Resultado> {
+  await exigirUsuario();
+  const s = await db.site.findUnique({ where: { id: siteId }, select: { clienteId: true } });
+  if (!s) return { ok: false, mensagem: "Site não encontrado." };
+  if (!(await monitoramentoLigado())) return { ok: false, mensagem: "O monitoramento está desligado. Ligue no npm run setup." };
+  const r = await testarSite(siteId);
+  revalidatePath(`/clientes/${s.clienteId}`);
+  revalidatePath("/sites");
+  revalidatePath(`/sites/${siteId}`);
+  if (!r) return { ok: false, mensagem: "Site não encontrado." };
+  return r.ok ? { ok: true, mensagem: `No ar. Respondeu em ${r.ms} ms (HTTP ${r.http}).` } : { ok: false, mensagem: `Fora do ar: ${r.erro}` };
+}
 

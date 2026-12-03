@@ -1,6 +1,6 @@
 import { Campo } from "@/components/ui";
 
-type SiteEditavel = { id?: string; nome: string | null; url: string; dominio: string | null; plataforma: string | null; entregueEm: Date | null; valorImplantacao: number | null; observacoes: string | null };
+type SiteEditavel = { id?: string; nome: string | null; url: string; dominio: string | null; plataforma: string | null; entregueEm: Date | null; valorImplantacao: number | null; monitorar: boolean; observacoes: string | null };
 
 const PLATAFORMAS = ["Vercel", "Netlify", "Cloudflare", "Hostinger", "HostGator", "Locaweb", "WordPress", "Wix", "Shopify"];
 
@@ -34,6 +34,10 @@ export function CamposSite({ s }: { s?: SiteEditavel }) {
       <Campo rotulo="Valor da implantação (R$)">
         <input name="valorImplantacao" defaultValue={s?.valorImplantacao != null ? (s.valorImplantacao / 100).toFixed(2).replace(".", ",") : ""} className="campo num" inputMode="decimal" placeholder="497,00" />
       </Campo>
+      <label className="flex min-h-[44px] cursor-pointer items-center gap-2.5 self-end text-[14px]">
+        <input type="checkbox" name="monitorar" defaultChecked={s?.monitorar ?? true} className="accent-[var(--acao)]" />
+        Monitorar se está no ar
+      </label>
       <div className="sm:col-span-2">
         <Campo rotulo="Observações">
           <textarea name="observacoes" maxLength={4000} rows={2} defaultValue={s?.observacoes ?? ""} className="campo" placeholder="Acessos, onde está o código, combinados..." />

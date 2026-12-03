@@ -242,7 +242,7 @@ export function urlSite(v: string | null | undefined): string {
   if (!/^https?:\/\//i.test(s)) s = `https://${s}`;
   try {
     const u = new URL(s);
-    // Sem usuário/senha no endereço. IP privado/loopback: quem for abrir o endereço (ex.: um monitoramento) confere.
+    // Sem usuário/senha no endereço. IP privado/loopback fica para o monitoramento (entrega 2), que resolve o DNS.
     if (!["http:", "https:"].includes(u.protocol) || !u.hostname.includes(".") || u.username || u.password) throw new Error();
     const t = u.toString();
     if (t.length > 500) throw new ErroCliente("url_invalida", "Endereço longo demais (máximo 500 caracteres).");
@@ -261,6 +261,7 @@ export const esquemaSite = z.object({
   entregueEm: dataOpt,
   valorImplantacao: z.union([z.string(), z.number()]).nullish(),
   valorImplantacaoCentavos: z.number().int().min(0).max(TETO_CENTAVOS, "Valor alto demais (máximo R$ 1.000.000,00).").nullish(),
+  monitorar: z.union([z.boolean(), z.literal("on"), z.literal("")]).nullish(),
   observacoes: opt(4000),
 });
 
@@ -277,6 +278,7 @@ export function dadosSite(entrada: unknown) {
     plataforma: d.plataforma || null,
     entregueEm: d.entregueEm ?? null,
     valorImplantacao: d.valorImplantacaoCentavos ?? centavosDe(d.valorImplantacao ?? null),
+    monitorar: d.monitorar === undefined || d.monitorar === null ? true : d.monitorar === true || d.monitorar === "on",
     observacoes: d.observacoes || null,
   };
 }
@@ -315,6 +317,7 @@ export async function editarSite(siteId: string, entrada: unknown, autor: Autor)
     plataforma: s.plataforma,
     entregueEm: s.entregueEm ? s.entregueEm.toISOString().slice(0, 10) : null,
     valorImplantacaoCentavos: s.valorImplantacao,
+    monitorar: s.monitorar,
     observacoes: s.observacoes,
   };
   // Valor em reais (formulário) manda sobre o valor em centavos guardado.

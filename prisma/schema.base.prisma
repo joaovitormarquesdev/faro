@@ -359,7 +359,7 @@ model Cliente {
   @@index([criadoEm])
 }
 
-/// Site entregue a um cliente.
+/// Site entregue a um cliente. O monitoramento (ping, SSL, domínio) vem depois.
 model Site {
   id               String    @id @default(cuid())
   clienteId        String
@@ -372,7 +372,18 @@ model Site {
   entregueEm       DateTime?
   /// Centavos.
   valorImplantacao Int?
+  /// Entra no monitoramento (lib/monitor).
+  monitorar        Boolean   @default(true)
   observacoes      String?
+  /// Último estado medido: NO_AR | FORA (null = nunca checado). Como last_status do painel-crm-sites.
+  statusAtual      String?
+  statusMudouEm    DateTime?
+  ultimaChecagemEm DateTime?
+  ultimoHttp       Int?
+  ultimoMs         Int?
+  ultimoErro       String?
+  checagens        SiteChecagem[]
+  incidentes       SiteIncidente[]
   criadoEm         DateTime  @default(now())
   atualizadoEm     DateTime  @updatedAt
 
@@ -390,6 +401,36 @@ model NotaCliente {
   criadoEm   DateTime @default(now())
 
   @@index([clienteId, criadoEm])
+}
+// Monitoramento (entrega 2). Tabelas e regra de incidente: site_checks / site_incidents
+// do painel-crm-sites (migração 0004_monitoramento.sql, MIT), reescritas em Prisma.
+model SiteChecagem {
+  id       String   @id @default(cuid())
+  siteId   String
+  site     Site     @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  criadoEm DateTime @default(now())
+  ok       Boolean
+  http     Int?
+  ms       Int?
+  erro     String?
+  /// agendada | manual
+  origem   String   @default("manual")
+
+  @@index([siteId, criadoEm])
+  @@index([criadoEm])
+}
+
+/// Período fora do ar. Só um aberto (fimEm null) por site.
+model SiteIncidente {
+  id       String    @id @default(cuid())
+  siteId   String
+  site     Site      @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  inicioEm DateTime
+  fimEm    DateTime?
+  http     Int?
+  erro     String?
+
+  @@index([siteId, inicioEm])
 }
 
 /// Cada busca feita no Rastro (painel ou API). Nada se perde: é a memória de

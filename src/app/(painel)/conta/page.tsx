@@ -2,7 +2,7 @@ import { novoUsuario, removerUsuario, salvarConta, salvarOQueVende, salvarSistem
 import { Confirmar, Enviar, Form } from "@/components/cliente";
 import { Expansivel, Gaveta } from "@/components/gaveta";
 import { Avatar, Cabecalho, Campo } from "@/components/ui";
-import { configGeral, configOferta } from "@/lib/config";
+import { configGeral, configOferta, monitoramentoLigado } from "@/lib/config";
 import { TIPOS_OFERTA } from "@/lib/oferta";
 import { db, ehSqlite } from "@/lib/db";
 import { exigirUsuario } from "@/lib/sessao";
@@ -11,7 +11,7 @@ export const metadata = { title: "Conta e sistema" };
 
 export default async function Conta() {
   const eu = await exigirUsuario();
-  const [geral, usuarios, oferta] = await Promise.all([configGeral(), db.usuario.findMany({ orderBy: { criadoEm: "asc" }, select: { id: true, nome: true, email: true } }), configOferta()]);
+  const [geral, usuarios, oferta, monitor] = await Promise.all([configGeral(), db.usuario.findMany({ orderBy: { criadoEm: "asc" }, select: { id: true, nome: true, email: true } }), configOferta(), monitoramentoLigado()]);
   const tipoOferta = TIPOS_OFERTA.find((x) => x.id === oferta.tipo) ?? TIPOS_OFERTA[0];
   return (
     <div className="max-w-[860px]">
@@ -99,6 +99,19 @@ export default async function Conta() {
             </div>
           </Form>
         </Expansivel>
+        {/* Opcional (npm run setup): sem MONITOR_TOKEN, nada do monitoramento aparece nem roda. */}
+        <div className="caixa flex flex-wrap items-center gap-3.5 px-5 py-4">
+          <span className="icone-chip icone-chip-sm">
+            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
+              <path d="M3 12h4l3-8 4 16 3-8h4" />
+            </svg>
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="display text-[16px]">Monitoramento dos sites</p>
+            <p className="text-[13px] text-tinta-3">{monitor ? "Ligado: a tela Sites mostra se os sites dos clientes estão no ar, com gráficos." : "Desligado (opcional). Para ligar, rode npm run setup e responda s em monitoramento."}</p>
+          </div>
+          <span className={`selo ${monitor ? "selo-ok" : ""}`}>{monitor ? "Ligado" : "Desligado"}</span>
+        </div>
         <div className="caixa flex items-center gap-3.5 px-5 py-4">
           <span className="icone-chip icone-chip-sm">
             <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>

@@ -57,6 +57,8 @@ if (opcao === "2") {
 
 // 2. .env
 const APP_URL = await perguntar("\n  Endereço público (onde o sistema vai ficar)", atual.APP_URL || "http://localhost:3000");
+// Opcional: sem o token, o painel não mostra Sites nem testa nada (nada roda à toa).
+const MONITOR = await sim("  Ligar o monitoramento dos sites dos clientes (avisa quando um site sai do ar)?", !!atual.MONITOR_TOKEN);
 const env = {
   DATABASE_URL,
   APP_SECRET: atual.APP_SECRET || token(),
@@ -67,6 +69,7 @@ const env = {
   WHATSAPP_TOKEN: atual.WHATSAPP_TOKEN || token(),
   VOZ_URL: atual.VOZ_URL || "http://127.0.0.1:4330",
   VOZ_TOKEN: atual.VOZ_TOKEN || token(),
+  MONITOR_TOKEN: MONITOR ? atual.MONITOR_TOKEN || token() : "",
 };
 escreverEnv(".env", env, "# Gerado pelo npm run setup. Não suba este arquivo para o GitHub.\n");
 escreverEnv("servicos/rastro/.env", { RASTRO_PORT: new URL(env.RASTRO_URL).port || "4310", RASTRO_TOKEN: env.RASTRO_TOKEN, RASTRO_LIMITE_HORA: "20", RASTRO_MAX_RESULTADOS: "20", GOOGLE_MAPS_HEADLESS: lerEnv("servicos/rastro/.env").GOOGLE_MAPS_HEADLESS ?? "0" });

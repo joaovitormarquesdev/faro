@@ -2,13 +2,14 @@ import { AtSign, CalendarDays, ExternalLink, FileText, Globe, Mail, MapPin, Phon
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { anotarNoCliente, apagarCliente, apagarSite, editarCliente, mudarSite, novoSite } from "@/acoes/clientes";
+import { anotarNoCliente, apagarCliente, apagarSite, editarCliente, mudarSite, novoSite, testarAgora } from "@/acoes/clientes";
 import { CamposCliente } from "@/components/campos-cliente";
 import { CamposSite } from "@/components/campos-site";
 import { Confirmar, Enviar, Form } from "@/components/cliente";
 import { Expansivel, Gaveta } from "@/components/gaveta";
 import { Avatar, Campo, dataHora } from "@/components/ui";
 import { STATUS_CLIENTE } from "@/lib/clientes";
+import { monitoramentoLigado } from "@/lib/config";
 import { db } from "@/lib/db";
 import { documentoLegivel } from "@/lib/documento";
 import { AGENTES, brl, NOME_ETAPA, type Etapa } from "@/lib/etapas";
@@ -28,6 +29,7 @@ export default async function Cliente({ params, searchParams }: { params: Promis
     },
   });
   if (!c) notFound();
+  const monitor = await monitoramentoLigado();
   const st = STATUS_CLIENTE.find((s) => s.id === c.status);
 
   return (
@@ -87,10 +89,36 @@ export default async function Cliente({ params, searchParams }: { params: Promis
                       {s.plataforma && <span>{s.plataforma}</span>}
                       {s.entregueEm && <span>entregue {s.entregueEm.toLocaleDateString("pt-BR", { timeZone: "UTC" })}</span>}
                       {s.valorImplantacao != null ? <span>implantação <span className="num">{brl(s.valorImplantacao)}</span></span> : null}
+                      {!s.monitorar && <span>sem monitorar</span>}
                     </p>
+                    {/* Estado do monitoramento (como o card do site no painel-crm-sites). */}
+                    {monitor && s.monitorar && (
+                    <p className="mt-1.5 flex flex-wrap items-center gap-2 text-[13px]">
+                      {s.statusAtual === "NO_AR" && <span className="selo selo-ok">No ar</span>}
+                      {s.statusAtual === "FORA" && <span className="selo selo-erro">Fora do ar</span>}
+                      {!s.statusAtual && <span className="selo">Ainda não testado</span>}
+                      {s.ultimaChecagemEm && (
+                        <span className="text-tinta-3">
+                          {s.statusAtual === "NO_AR" && s.ultimoMs != null ? <><span className="num">{s.ultimoMs} ms</span> · </> : null}
+                          {s.statusAtual === "FORA" && s.ultimoErro ? `${s.ultimoErro} · ` : null}
+                          testado {dataHora(s.ultimaChecagemEm)}
+                        </span>
+                      )}
+                    </p>
+                    )}
                     {s.observacoes && <p className="mt-1.5 whitespace-pre-line text-[13px] text-tinta-2">{s.observacoes}</p>}
                   </div>
                   <div className="flex w-full flex-wrap items-start gap-2 pl-7">
+                  {monitor && s.monitorar && (
+                    <>
+                      <Form acao={testarAgora.bind(null, s.id)} className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px]">
+                        <Enviar className="btn btn-linha btn-sm" pendente="Testando…">Testar agora</Enviar>
+                      </Form>
+                      <Link href={`/sites/${s.id}`} className="btn btn-linha btn-sm">
+                        Gráficos
+                      </Link>
+                    </>
+                  )}
                   <Gaveta rotulo="Editar" icone="link" botao="btn btn-linha btn-sm" titulo={`Editar ${s.nome || s.dominio || "site"}`} descricao="Trocar o endereço refaz o domínio se ele ficar em branco.">
                     <Form acao={mudarSite.bind(null, s.id)} fecharAoSalvar className="grid gap-3 sm:grid-cols-2">
                       <CamposSite s={s} />
