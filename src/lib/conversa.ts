@@ -32,12 +32,12 @@ export type Bloqueio =
   | "fora_do_horario";
 
 export class EnvioBloqueado extends Error {
-  constructor(
-    readonly motivo: Bloqueio,
-    mensagem: string,
-    readonly extra: { liberaEm?: string | null; violacoes?: Violacao[] } = {},
-  ) {
+  readonly motivo: Bloqueio;
+  readonly extra: { liberaEm?: string | null; violacoes?: Violacao[] };
+  constructor(motivo: Bloqueio, mensagem: string, extra: { liberaEm?: string | null; violacoes?: Violacao[] } = {}) {
     super(mensagem);
+    this.motivo = motivo;
+    this.extra = extra;
   }
 }
 

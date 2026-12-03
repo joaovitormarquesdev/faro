@@ -6,7 +6,6 @@ import { z } from "zod";
 
 import type { Resultado } from "@/components/cliente";
 import { confirmarPagamento, criarCobranca } from "@/lib/checkout";
-import { salvarConversa } from "@/lib/config";
 import { EnvioBloqueado, enviarMensagem } from "@/lib/conversa";
 import { db } from "@/lib/db";
 import { ehEtapa, ehMotivo } from "@/lib/etapas";
@@ -367,26 +366,6 @@ export async function enviarDoPainel(id: string, _: Resultado, f: FormData): Pro
     if (e instanceof EnvioBloqueado && e.motivo === "lista_negra") return { ok: false, mensagem: `${e.message} Reescreva, ou marque "enviar mesmo assim".` };
     return falha(e);
   }
-}
-
-export async function salvarTravas(_: Resultado, f: FormData): Promise<Resultado> {
-  await exigirUsuario();
-  const n = (k: string, min: number, max: number, padrao: number) => Math.min(max, Math.max(min, Number(texto(f, k)) || padrao));
-  const numeros = texto(f, "numerosTeste")
-    .split(/[\s,;]+/)
-    .map((x) => normalizarNumero(x))
-    .filter(Boolean) as string[];
-  const minS = n("intervaloMinSeg", 30, 7200, 180);
-  await salvarConversa({
-    pausado: f.get("pausado") === "on",
-    somenteTeste: f.get("somenteTeste") === "on",
-    numerosTeste: [...new Set(numeros)],
-    limiteDia: n("limiteDia", 1, 500, 20),
-    intervaloMinSeg: minS,
-    intervaloMaxSeg: Math.max(minS, n("intervaloMaxSeg", 30, 14400, 480)),
-  });
-  revalidatePath("/conversas");
-  return { ok: true, mensagem: "Travas salvas." };
 }
 
 export async function conectarWhatsapp(): Promise<Resultado> {
