@@ -24,7 +24,7 @@ Acha o negócio, gera a prévia, conversa no WhatsApp, rastreia o clique e cobra
 
 </div>
 
-> **Faro** começou como um fork do [Garimpo](https://github.com/matheusmongarde/garimpo), do [Matheus Mongarde](https://github.com/matheusmongarde). Obrigado pela base, Matheus! Daqui em diante, o Faro segue o próprio caminho: pós-venda, monitoramento dos sites dos clientes e o que mais vier.
+> **Faro** começou como um fork do [Garimpo](https://github.com/matheusmongarde/garimpo), do [Matheus Mongarde](https://github.com/matheusmongarde). Muito Obrigado pela base, Matheus! o Faro vai adicionar mais funcionalidades e melhorar o projeto: pós-venda, monitoramento dos sites dos clientes e mais.
 
 ## Como ele é
 
