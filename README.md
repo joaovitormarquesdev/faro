@@ -238,6 +238,8 @@ skills/            skills que entram na instalação
 
 Garimpo é desenvolvido por [Matheus Mongarde](https://github.com/matheusmongarde). MIT: use, mude, venda o seu serviço com ele.
 
+Código de terceiros: o pós-venda (clientes e sites) reaproveita partes do [painel-crm-sites](https://github.com/d1g4odev/painel-crm-sites), também MIT. Veja [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
+
 ### Agradecimentos
 
 O Garimpo não aceita PR: cada ideia é testada e reescrita aqui, para não quebrar o contexto das atualizações. Mas quem achou o problema ou deu a ideia leva o nome aqui:

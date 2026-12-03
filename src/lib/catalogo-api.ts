@@ -13,6 +13,17 @@ export const ROTAS: RotaApi[] = [
   { area: "negocios", metodo: "DELETE", caminho: "/api/v1/negocios/{id}", faz: "Apaga o negócio e tudo dele." },
   { area: "negocios", metodo: "POST", caminho: "/api/v1/negocios/{id}/etapa", faz: "Move de etapa. FECHADO aceita valorFechado em centavos; DESCARTADO aceita motivo.", corpo: { etapa: "DESCARTADO", motivo: "sem_interesse|nao_respondeu|sem_whatsapp|fora_do_perfil|outro", valorFechado: 49700 } },
   { area: "negocios", metodo: "POST", caminho: "/api/v1/negocios/{id}/notas", faz: "Anota algo no histórico.", corpo: { texto: "Dono só atende depois das 18h." } },
+  // Clientes (pós-venda; textos e filtros como as ferramentas listar_clientes/detalhe_cliente do painel-crm-sites)
+  { area: "clientes", metodo: "GET", caminho: "/api/v1/clientes", faz: "Clientes com situação, mensalidade e número de sites, mais o resumo (ativos, mensalidade somada em centavos).", consulta: { status: "ATIVO|PAUSADO|ENCERRADO", q: "busca por nome/cidade", limite: "1-200 (padrão 50)" } },
+  { area: "clientes", metodo: "POST", caminho: "/api/v1/clientes", faz: "Cadastra um cliente. Com negocioId, faz o Virar cliente: só negócio FECHADO, copia nome, WhatsApp, cidade, endereço e site; se já virou, devolve o existente (novo: false).", corpo: { nome: "Barbearia do Zé", tipoPessoa: "PJ", documento: "11.222.333/0001-81", whatsapp: "66999123456", cidade: "Confresa, MT", valorMensalCentavos: 8990, diaVencimento: 10, negocioId: "opcional" } },
+  { area: "clientes", metodo: "GET", caminho: "/api/v1/clientes/{id}", faz: "Ficha: contato, mensalidade, sites, anotações e negócio de origem." },
+  { area: "clientes", metodo: "PATCH", caminho: "/api/v1/clientes/{id}", faz: "Atualiza só os campos enviados. CPF/CNPJ conferido pelo dígito.", corpo: { status: "PAUSADO", valorMensalCentavos: 9990, observacoes: "…" } },
+  { area: "clientes", metodo: "DELETE", caminho: "/api/v1/clientes/{id}", faz: "Apaga o cliente, os sites e as anotações. O negócio de origem fica." },
+  { area: "clientes", metodo: "POST", caminho: "/api/v1/clientes/{id}/sites", faz: "Cadastra um site do cliente. Sem https:// ganha https://; domínio em branco vira o do endereço.", corpo: { url: "barbeariadoze.com.br", nome: "Site da barbearia", plataforma: "Vercel", entregueEm: "2026-11-20", valorImplantacaoCentavos: 49700, monitorar: true } },
+  { area: "clientes", metodo: "DELETE", caminho: "/api/v1/sites/{id}", faz: "Remove um site (fica anotado na ficha do cliente)." },
+  { area: "clientes", metodo: "PATCH", caminho: "/api/v1/sites/{id}", faz: "Edita um site; só os campos enviados mudam.", corpo: { plataforma: "Hostinger", valorImplantacaoCentavos: 59700, monitorar: false } },
+  { area: "clientes", metodo: "POST", caminho: "/api/v1/sites/checar", faz: "Testa agora todos os sites monitorados e apaga checagens com mais de 31 dias. Aceita a chave gar_ ou o MONITOR_TOKEN do .env (serviço servicos/monitor ou cron). 409 se o monitoramento estiver desligado." },
+  { area: "clientes", metodo: "POST", caminho: "/api/v1/clientes/{id}/notas", faz: "Anota algo na ficha do cliente.", corpo: { texto: "Pediu para trocar o horário no site." } },
   // Rastro
   { area: "rastro", metodo: "POST", caminho: "/api/v1/rastro", faz: "Busca em todas as fontes ligadas ao mesmo tempo (Rastro, Google Places, Serper, OpenStreetMap) e junta os repetidos. fontes=[...] limita a algumas. Com tipo: vários lugares; com nome: um negócio. adicionar=true já põe na esteira (sem duplicar). semSite=true traz só quem não tem site próprio. Tudo o que vier fica guardado em Oportunidades. Demora de 2 s (só APIs) a 3 min (Rastro).", corpo: { tipo: "barbearia", cidade: "Campinas", limite: 5, semSite: true, adicionar: true } },
   { area: "rastro", metodo: "POST", caminho: "/api/v1/rastro", faz: "Garimpar ao redor: com perto={lat,lng,raioKm} (1 a 100 km) busca o tipo em volta do ponto, em todas as fontes, e só devolve quem cai dentro do raio (limite até 40). cidade fica opcional; origem dá nome ao ponto na busca guardada. Rode uma vez por nicho para cobrir vários.", corpo: { tipo: "pet shop", perto: { lat: -22.8936, lng: -47.0525, raioKm: 10 }, origem: "Clínica Vida", limite: 20 } },
@@ -84,6 +95,7 @@ export const ROTAS: RotaApi[] = [
 
 export const AREAS: Record<string, string> = {
   negocios: "Esteira: cada negócio, a etapa e o histórico.",
+  clientes: "Pós-venda: quem fechou, mensalidade, sites e anotações.",
   rastro: "Achar negócios no Google Maps.",
   previas: "Modelos (HTML) e prévias geradas para cada negócio.",
   conversas: "WhatsApp com travas: o único caminho de envio.",

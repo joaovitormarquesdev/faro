@@ -6,7 +6,7 @@ import { z } from "zod";
 
 import type { Resultado } from "@/components/cliente";
 import { novaChave } from "@/lib/api";
-import { salvarGeral, salvarOferta } from "@/lib/config";
+import { pausarTesteAutomatico, salvarGeral, salvarOferta } from "@/lib/config";
 import { TIPOS_OFERTA, type TipoOferta } from "@/lib/oferta";
 import { conferirSenha, hashSenha } from "@/lib/cripto";
 import { db } from "@/lib/db";
@@ -231,6 +231,16 @@ export async function salvarSistema(_: Resultado, f: FormData): Promise<Resultad
   await salvarGeral({ nomeSistema: t(f, "nomeSistema") || "Garimpo", appUrl, validadePreviaDias: Math.min(365, Math.max(1, Number(t(f, "validade")) || 30)) });
   revalidatePath("/", "layout");
   return { ok: true, mensagem: "Sistema salvo." };
+}
+
+/** Conta → Sistema: pausa ou retoma o teste automático dos sites ("Testar agora" continua valendo). */
+export async function alternarTesteAutomatico(_: Resultado, f: FormData): Promise<Resultado> {
+  await exigirUsuario();
+  const pausar = t(f, "pausar") === "1";
+  await pausarTesteAutomatico(pausar);
+  revalidatePath("/conta");
+  revalidatePath("/sites");
+  return { ok: true, mensagem: pausar ? "Teste automático pausado." : "Teste automático retomado." };
 }
 
 export async function salvarOQueVende(_: Resultado, f: FormData): Promise<Resultado> {

@@ -1,23 +1,31 @@
 #!/usr/bin/env node
 /**
- * npm run tudo — sobe o sistema, o Rastro, o WhatsApp e a voz grátis juntos, num terminal só.
+ * npm run tudo — sobe o sistema, o Rastro, o WhatsApp, a voz grátis e o monitor (se ligados) juntos, num terminal só.
  *   npm run tudo            desenvolvimento (next dev)
  *   npm run tudo -- --prod  produção (next start; rode npm run build antes)
  * Ctrl+C derruba todos.
  */
 import { spawn } from "node:child_process";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 
 const raiz = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1")), "..");
 const prod = process.argv.includes("--prod");
 const npm = process.platform === "win32" ? "npm.cmd" : "npm";
 
-const CORES = { sistema: "\x1b[32m", rastro: "\x1b[36m", whatsapp: "\x1b[35m", voz: "\x1b[33m" };
+const CORES = { sistema: "\x1b[32m", rastro: "\x1b[36m", whatsapp: "\x1b[35m", voz: "\x1b[33m", monitor: "\x1b[34m" };
 const filhos = [];
 
-function subir(nome, args, cwd) {
-  if (!existsSync(path.join(cwd, "node_modules"))) {
+/** Teste automático dos sites: só sobe se o npm run setup ligou (sem dependências para instalar). */
+function monitorLigado() {
+  const f = path.join(raiz, "servicos/monitor/.env");
+  if (!existsSync(f)) return false;
+  const t = readFileSync(f, "utf8");
+  return /^MONITOR_AUTO="?1"?/m.test(t) && /^MONITOR_TOKEN="?[^"\s]+/m.test(t);
+}
+
+function subir(nome, args, cwd, instalado = existsSync(path.join(cwd, "node_modules"))) {
+  if (!instalado) {
     console.log(`${CORES[nome]}[${nome}]\x1b[0m não instalado (rode npm run setup). Pulando.`);
     return;
   }
@@ -33,6 +41,7 @@ function subir(nome, args, cwd) {
 subir("rastro", ["start"], path.join(raiz, "servicos/rastro"));
 subir("whatsapp", ["start"], path.join(raiz, "servicos/whatsapp"));
 subir("voz", ["start"], path.join(raiz, "servicos/voz"));
+if (monitorLigado()) subir("monitor", ["start"], path.join(raiz, "servicos/monitor"), true);
 subir("sistema", ["run", prod ? "start" : "dev"], raiz);
 
 const parar = () => {

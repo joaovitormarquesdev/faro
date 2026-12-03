@@ -166,6 +166,17 @@ export async function salvarConversa(c: Partial<ConfigConversa>) {
 
 export type ConfigGeral = { nomeSistema: string; appUrl: string; validadePreviaDias: number };
 export const GERAL_PADRAO: ConfigGeral = { nomeSistema: "Garimpo", appUrl: "", validadePreviaDias: 30 };
+/**
+ * Monitoramento dos sites: opcional, como Rastro, WhatsApp e voz. Liga no `npm run setup`
+ * (gera MONITOR_TOKEN no .env); sem o token não há tela Sites, status na ficha nem testes.
+ */
+export const monitoramentoLigado = async () => !!process.env.MONITOR_TOKEN?.trim();
+/**
+ * Teste automático pausado em Conta → Sistema: o serviço servicos/monitor continua de pé,
+ * mas a rota /api/v1/sites/checar responde sem testar nada. "Testar agora" segue valendo.
+ */
+export const testeAutomaticoPausado = async () => (await lerJson("monitor", { pausado: false })).pausado === true;
+export const pausarTesteAutomatico = (pausado: boolean) => gravar("monitor", JSON.stringify({ pausado }));
 export const configGeral = () => lerJson("geral", GERAL_PADRAO);
 export const configOferta = async () => ({ ...OFERTA_PADRAO, ...(await lerJson("oferta", OFERTA_PADRAO)) });
 export const salvarOferta = (o: Oferta) => gravar("oferta", JSON.stringify(o));

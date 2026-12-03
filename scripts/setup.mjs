@@ -57,6 +57,12 @@ if (opcao === "2") {
 
 // 2. .env
 const APP_URL = await perguntar("\n  Endereço público (onde o sistema vai ficar)", atual.APP_URL || "http://localhost:3000");
+// Opcional: sem o token, o painel não mostra Sites nem testa nada (nada roda à toa).
+const MONITOR = await sim("  Ligar o monitoramento dos sites dos clientes (avisa quando um site sai do ar)?", !!atual.MONITOR_TOKEN);
+// Teste automático: serviço leve (servicos/monitor, sem dependências) que chama o sistema a cada 5 min.
+// Sem ele, o monitoramento funciona só com o botão "Testar agora" (ou um cron chamando /api/v1/sites/checar).
+const envMonitorAtual = lerEnv("servicos/monitor/.env");
+const MONITOR_AUTO = MONITOR && (await sim("    Testar os sites sozinho a cada 5 minutos (serviço leve, sem download)?", envMonitorAtual.MONITOR_AUTO !== "0"));
 const env = {
   DATABASE_URL,
   APP_SECRET: atual.APP_SECRET || token(),
@@ -67,11 +73,13 @@ const env = {
   WHATSAPP_TOKEN: atual.WHATSAPP_TOKEN || token(),
   VOZ_URL: atual.VOZ_URL || "http://127.0.0.1:4330",
   VOZ_TOKEN: atual.VOZ_TOKEN || token(),
+  MONITOR_TOKEN: MONITOR ? atual.MONITOR_TOKEN || token() : "",
 };
 escreverEnv(".env", env, "# Gerado pelo npm run setup. Não suba este arquivo para o GitHub.\n");
 escreverEnv("servicos/rastro/.env", { RASTRO_PORT: new URL(env.RASTRO_URL).port || "4310", RASTRO_TOKEN: env.RASTRO_TOKEN, RASTRO_LIMITE_HORA: "20", RASTRO_MAX_RESULTADOS: "20", GOOGLE_MAPS_HEADLESS: lerEnv("servicos/rastro/.env").GOOGLE_MAPS_HEADLESS ?? "0" });
 escreverEnv("servicos/voz/.env", { VOZ_PORT: new URL(env.VOZ_URL).port || "4330", VOZ_TOKEN: env.VOZ_TOKEN });
 escreverEnv("servicos/whatsapp/.env", { WHATSAPP_PORT: new URL(env.WHATSAPP_URL).port || "4320", WHATSAPP_TOKEN: env.WHATSAPP_TOKEN, APP_URL: "http://127.0.0.1:3000" });
+escreverEnv("servicos/monitor/.env", { MONITOR_AUTO: MONITOR_AUTO ? "1" : "0", MONITOR_TOKEN: MONITOR_AUTO ? env.MONITOR_TOKEN : "", MONITOR_APP_URL: "http://127.0.0.1:3000", MONITOR_MINUTOS: envMonitorAtual.MONITOR_MINUTOS || "5" });
 console.log("\n  ✓ .env escrito (e os dos serviços, com os mesmos tokens)");
 
 // 3. Serviços

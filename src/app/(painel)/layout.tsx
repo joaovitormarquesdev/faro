@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 
 import { BarraTopo } from "@/components/barra-topo";
 import { Menu } from "@/components/menu";
-import { configGeral, resumoIntegracoes } from "@/lib/config";
+import { configGeral, monitoramentoLigado, resumoIntegracoes } from "@/lib/config";
 import { db } from "@/lib/db";
 import { exigirUsuario, fecharSessao } from "@/lib/sessao";
 
@@ -46,6 +46,9 @@ export default async function LayoutPainel({ children }: { children: React.React
       nome: "Dinheiro",
       itens: [
         { href: "/cobrancas", nome: "Cobranças", icone: "cobrancas" as const },
+        { href: "/clientes", nome: "Clientes", icone: "usuarios" as const },
+        // opcional: só com o monitoramento ligado no npm run setup (MONITOR_TOKEN)
+        ...((await monitoramentoLigado()) ? [{ href: "/sites", nome: "Sites", icone: "atividade" as const }] : []),
         { href: "/custos", nome: "Custos", icone: "dinheiro" as const },
       ],
     },

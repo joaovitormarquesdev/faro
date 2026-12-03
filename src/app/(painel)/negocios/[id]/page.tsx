@@ -3,6 +3,7 @@ import { AtSign, Cloud, ExternalLink, Globe, MapPin, Phone, Star } from "lucide-
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { virarCliente } from "@/acoes/clientes";
 import { anotar, apagarNegocio, criarPrevia, editarNegocio, mudarEtapa, novaCobranca, publicarPreviaNoPages, statusPrevia } from "@/acoes/operacao";
 import { Confirmar, Copiar, Enviar, Form } from "@/components/cliente";
 import { Expansivel, Gaveta } from "@/components/gaveta";
@@ -26,6 +27,7 @@ export default async function Negocio({ params }: { params: Promise<{ id: string
       eventos: { orderBy: { criadoEm: "desc" } },
       previas: { orderBy: { criadoEm: "desc" }, include: { modelo: { select: { nome: true } } } },
       cobrancas: { orderBy: { criadoEm: "desc" } },
+      cliente: { select: { id: true } },
     },
   });
   if (!n) notFound();
@@ -72,6 +74,18 @@ export default async function Negocio({ params }: { params: Promise<{ id: string
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
+            {/* Pós-venda (do painel-crm-sites): fechado vira cliente; depois, atalho para a ficha. */}
+            {n.cliente ? (
+              <Link href={`/clientes/${n.cliente.id}`} className="btn btn-linha">
+                <Icone nome="usuarios" /> Ver cliente
+              </Link>
+            ) : n.etapa === "FECHADO" ? (
+              <Form acao={virarCliente.bind(null, n.id)} className="flex flex-col gap-1">
+                <Enviar className="btn btn-acao" pendente="Criando cliente…">
+                  <Icone nome="usuarios" /> Virar cliente
+                </Enviar>
+              </Form>
+            ) : null}
             <Link href={`/conversas?n=${n.id}`} className="btn btn-acao">
               <Icone nome="conversas" /> Conversar
             </Link>
