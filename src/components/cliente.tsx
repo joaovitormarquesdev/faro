@@ -42,8 +42,20 @@ export function Form({
   const router = useRouter();
   const ref = useRef<HTMLFormElement>(null);
   const fechar = useContext(Fechavel);
+  // N2: o React 19 limpa o <form action> depois de cada envio. Se o servidor recusar, devolve o que foi digitado.
+  const enviado = useRef<FormData | null>(null);
   useEffect(() => {
     if (!estado) return;
+    const form = ref.current;
+    if (!estado.ok && form && enviado.current) {
+      const fd = enviado.current;
+      for (const el of Array.from(form.elements) as (HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement)[]) {
+        if (!el.name || el.name.startsWith("$") || el.type === "file" || el.type === "submit" || el.type === "button" || el.type === "hidden") continue;
+        const valores = fd.getAll(el.name).map(String);
+        if (el instanceof HTMLInputElement && (el.type === "checkbox" || el.type === "radio")) el.checked = valores.includes(el.value);
+        else if (valores.length) el.value = valores[0];
+      }
+    }
     if (estado.ok && limparAoSalvar) ref.current?.reset();
     if (estado.ok && fecharAoSalvar && fechar) fechar();
     if (estado.ir) router.push(estado.ir);
@@ -52,7 +64,14 @@ export function Form({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [estado]);
   return (
-    <form ref={ref} action={despachar} className={className}>
+    <form
+      ref={ref}
+      action={(f) => {
+        enviado.current = f;
+        despachar(f);
+      }}
+      className={className}
+    >
       {children}
       {estado?.mensagem && (
         <p role={estado.ok ? "status" : "alert"} className={`entra mt-3 text-[14px] ${estado.ok ? "text-ok" : "text-erro"}`}>

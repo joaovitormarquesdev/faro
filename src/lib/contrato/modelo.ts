@@ -245,12 +245,21 @@ export function cpfValido(valor: string): boolean {
   return dv(10, 9) === Number(d[9]) && dv(11, 10) === Number(d[10]);
 }
 
+/** CNPJ só com o que conta: letras maiúsculas e números (o CNPJ alfanumérico vale a partir de julho de 2026). */
+export const soCnpj = (s: string) => (s ?? "").toUpperCase().replace(/[^0-9A-Z]/g, "");
+
+/**
+ * CNPJ numérico ou alfanumérico (IN RFB 2.229/2024): as 12 primeiras posições
+ * aceitam letras, os 2 dígitos verificadores são sempre números. Cada caractere
+ * vale o código ASCII menos 48 (0–9 continuam 0–9, A = 17, B = 18...).
+ */
 export function cnpjValido(valor: string): boolean {
-  const d = soDigitos(valor);
-  if (d.length !== 14 || /^(\d)\1{13}$/.test(d)) return false;
+  const d = soCnpj(valor);
+  if (!/^[0-9A-Z]{12}\d{2}$/.test(d) || /^(\d)\1{13}$/.test(d)) return false;
+  const v = (c: string) => c.charCodeAt(0) - 48;
   const dv = (tamanho: number) => {
     const pesos = tamanho === 12 ? [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2] : [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
-    const soma = pesos.reduce((s, p, i) => s + Number(d[i]) * p, 0);
+    const soma = pesos.reduce((s, p, i) => s + v(d[i]) * p, 0);
     const r = soma % 11;
     return r < 2 ? 0 : 11 - r;
   };
@@ -259,10 +268,13 @@ export function cnpjValido(valor: string): boolean {
 
 export const documentoValido = (tipo: Pessoa, valor: string) => (tipo === "pj" ? cnpjValido(valor) : cpfValido(valor));
 
-/** Máscara progressiva: 000.000.000-00 ou 00.000.000/0000-00 */
+/** Máscara progressiva: 000.000.000-00 ou 00.000.000/0000-00 (no CNPJ, letras também). */
 export function mascararDocumento(tipo: Pessoa, valor: string): string {
-  const d = soDigitos(valor).slice(0, tipo === "pj" ? 14 : 11);
-  if (tipo === "pj") return d.replace(/^(\d{2})(\d)/, "$1.$2").replace(/^(\d{2})\.(\d{3})(\d)/, "$1.$2.$3").replace(/\.(\d{3})(\d)/, ".$1/$2").replace(/(\d{4})(\d)/, "$1-$2");
+  if (tipo === "pj") {
+    const c = soCnpj(valor).slice(0, 14);
+    return c.replace(/^(\w{2})(\w)/, "$1.$2").replace(/^(\w{2})\.(\w{3})(\w)/, "$1.$2.$3").replace(/\.(\w{3})(\w)/, ".$1/$2").replace(/(\w{4})(\w)/, "$1-$2");
+  }
+  const d = soDigitos(valor).slice(0, 11);
   return d.replace(/(\d{3})(\d)/, "$1.$2").replace(/(\d{3})(\d)/, "$1.$2").replace(/(\d{3})(\d{1,2})$/, "$1-$2");
 }
 
@@ -365,7 +377,7 @@ export function montarContrato(d: DadosContrato): ContratoMontado {
   const g = generoDoTipo(d.tipo_projeto_genero);
   const docCte = docRotulo(d.contratante_tipo);
   const docCdo = docRotulo(d.contratado_tipo);
-  const fmtDoc = (t: Pessoa, v: string) => (soDigitos(v) ? mascararDocumento(t, v) : "");
+  const fmtDoc = (t: Pessoa, v: string) => ((t === "pj" ? soCnpj(v) : soDigitos(v)) ? mascararDocumento(t, v) : "");
   const reais = (c: number | null) => (c != null && c > 0 ? `${formatarReais(c)} (${valorPorExtenso(c)})` : null);
 
   const prazo =

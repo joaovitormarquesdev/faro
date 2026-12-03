@@ -53,14 +53,16 @@ export function centavosDe(v: string | number | null | undefined): number | null
 }
 
 /** Mensagem do zod em português e com o nome do campo (as nossas, já em português, passam como estão). */
-export function mensagemZod(issues: readonly { code: string; path: PropertyKey[]; message: string; input?: unknown; values?: unknown[] }[]) {
+export function mensagemZod(issues: readonly { code: string; path: PropertyKey[]; message: string; input?: unknown; values?: unknown[]; origin?: string; minimum?: unknown; maximum?: unknown }[]) {
   const i = issues[0];
   const campo = i.path.map(String).join(".") || "corpo";
   if (!/^(Invalid|Too |Expected|Unrecognized)/.test(i.message)) return i.path.length ? `${campo}: ${i.message}` : i.message;
   if (i.code === "invalid_type") return i.input === undefined ? `${campo}: obrigatório.` : `${campo}: tipo errado.`;
   if (i.code === "invalid_value" && i.values) return `${campo}: use ${i.values.map(String).join(", ")}.`;
-  if (i.code === "too_big") return `${campo}: longo demais.`;
-  if (i.code === "too_small") return `${campo}: curto demais.`;
+  // Número: diz o limite ("mínimo 0"); texto: longo/curto demais.
+  const numero = i.origin === "number" || i.origin === "int" || i.origin === "bigint";
+  if (i.code === "too_big") return numero ? `${campo}: máximo ${String(i.maximum)}.` : `${campo}: longo demais.`;
+  if (i.code === "too_small") return numero ? `${campo}: mínimo ${String(i.minimum)}.` : `${campo}: curto demais.`;
   return `${campo}: valor inválido.`;
 }
 
@@ -84,7 +86,7 @@ const dataOpt = z
 
 /** Campos aceitos (formulário e API). Valores em reais ("149,90") ou centavos (*Centavos). */
 export const esquemaCliente = z.object({
-  nome: z.string().trim().min(2, "Nome do cliente.").max(200),
+  nome: z.string().trim().min(2, "pelo menos 2 letras.").max(200),
   tipoPessoa: z.enum(["PF", "PJ"]).optional(),
   documento: opt(30),
   representante: opt(200),
@@ -145,11 +147,29 @@ export async function documentoLivre(documento: unknown, excetoId?: string) {
   if (ja) throw new ErroCliente("documento_duplicado", `Este CPF/CNPJ já é do cliente ${ja.nome}.`);
 }
 
+/** N4: dois cadastros com o mesmo documento ao mesmo tempo passam pela conferência; o @unique do banco segura o segundo. */
+function documentoRepetido(e: unknown) {
+  const x = e as { code?: string; meta?: { target?: unknown; driverAdapterError?: unknown } } | null;
+  return x?.code === "P2002" && JSON.stringify(x.meta ?? {}).includes("documento");
+}
+async function semDocumentoRepetido<T>(documento: unknown, excetoId: string | undefined, gravar: () => Promise<T>): Promise<T> {
+  try {
+    return await gravar();
+  } catch (e) {
+    if (!documentoRepetido(e)) throw e;
+    await documentoLivre(documento, excetoId);
+    throw new ErroCliente("documento_duplicado", "Este CPF/CNPJ já é de outro cliente.");
+  }
+}
+
 /** Edita um cliente (painel e API). Campos ausentes ficam como estão se parcial. */
 export async function editarClienteDados(id: string, entrada: unknown, parcial: boolean) {
   const dados = dadosCliente(entrada, parcial);
   await documentoLivre(dados.documento, id);
-  const c = await db.cliente.update({ where: { id }, data: dados }).catch(() => null);
+  const c = await semDocumentoRepetido(dados.documento, id, () => db.cliente.update({ where: { id }, data: dados })).catch((e) => {
+    if (e instanceof ErroCliente) throw e;
+    return null;
+  });
   if (!c) throw new ErroCliente("nao_encontrado", "Cliente não encontrado.");
   return c;
 }
@@ -157,7 +177,7 @@ export async function editarClienteDados(id: string, entrada: unknown, parcial: 
 export async function criarCliente(entrada: unknown, autor: Autor) {
   const dados = dadosCliente(entrada) as { nome: string } & Record<string, unknown>;
   await documentoLivre(dados.documento);
-  const c = await db.cliente.create({ data: dados });
+  const c = await semDocumentoRepetido(dados.documento, undefined, () => db.cliente.create({ data: dados }));
   await db.notaCliente.create({ data: { clienteId: c.id, texto: "Cliente cadastrado.", agente: autor.agente, agenteNome: autor.agenteNome ?? null } });
   return c;
 }
@@ -175,7 +195,7 @@ export async function clienteDeNegocio(negocioId: string, autor: Autor, extra: u
   const dados = dadosCliente({ ...base, ...(extra && typeof extra === "object" ? extra : {}) }) as { nome: string } & Record<string, unknown>;
   await documentoLivre(dados.documento);
   try {
-    const cliente = await db.$transaction(async (tx) => {
+    const cliente = await semDocumentoRepetido(dados.documento, undefined, () => db.$transaction(async (tx) => {
       const c = await tx.cliente.create({ data: { ...dados, negocioId } });
       // Como no plano: o site do negócio (se tiver um endereço válido) já entra na ficha, com o valor fechado como implantação.
       const url = siteDoNegocio(n.site);
@@ -183,7 +203,7 @@ export async function clienteDeNegocio(negocioId: string, autor: Autor, extra: u
       await tx.notaCliente.create({ data: { clienteId: c.id, texto: `Virou cliente a partir do negócio${n.valorFechado ? ` fechado por R$ ${(n.valorFechado / 100).toFixed(2).replace(".", ",")}` : ""}.`, agente: autor.agente, agenteNome: autor.agenteNome ?? null } });
       await registrarEvento({ negocioId, ...autor, tipo: "NOTA", texto: "Virou cliente." }, tx);
       return c;
-    });
+    }));
     return { cliente, novo: true };
   } catch (e) {
     // Dois cliques ao mesmo tempo: o @unique de negocioId segura; devolve o que ficou.
@@ -327,8 +347,12 @@ export async function editarSite(siteId: string, entrada: unknown, autor: Autor)
   const urlMudou = e.url !== undefined && urlSite(String(e.url ?? "")) !== s.url;
   if (urlMudou && typeof e.dominio === "string" && e.dominio.trim().toLowerCase() === (s.dominio ?? "")) novo.dominio = null;
   const dados = dadosSite(novo);
+  // N3: grava só o que veio na edição (duas edições ao mesmo tempo não apagam uma à outra).
+  const enviado = new Set(Object.keys(e).map((k) => (k === "valorImplantacaoCentavos" ? "valorImplantacao" : k)));
+  if (enviado.has("url")) enviado.add("dominio");
+  const parcial = Object.fromEntries(Object.entries(dados).filter(([k]) => enviado.has(k)));
   return db.$transaction(async (tx) => {
-    const novo = await tx.site.update({ where: { id: siteId }, data: dados });
+    const novo = await tx.site.update({ where: { id: siteId }, data: parcial });
     await tx.notaCliente.create({ data: { clienteId: s.clienteId, texto: `Site atualizado: ${dados.dominio}.`, agente: autor.agente, agenteNome: autor.agenteNome ?? null } });
     return novo;
   });

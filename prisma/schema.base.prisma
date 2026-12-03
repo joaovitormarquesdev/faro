@@ -334,7 +334,7 @@ model Cliente {
   /// PF | PJ
   tipoPessoa     String        @default("PJ")
   /// CPF ou CNPJ, só dígitos (validado pelo dígito verificador).
-  documento      String?
+  documento      String?       @unique
   /// Quem assina pela empresa (PJ).
   representante  String?
   email          String?

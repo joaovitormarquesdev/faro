@@ -76,5 +76,11 @@ export async function corpo<T>(req: Request, schema: z.ZodType<T>): Promise<T> {
   } catch {
     throw new ErroApi(400, "json_invalido", "O corpo precisa ser JSON.");
   }
-  return schema.parse(dado);
+  const r = schema.safeParse(dado);
+  if (r.success) return r.data;
+  // Corpo que nem é do formato esperado (lista, texto, número): diz isso, em vez do "expected record" do zod.
+  if (r.error.issues.some((i) => i.path.length === 0 && i.code === "invalid_type")) {
+    throw new ErroApi(400, "json_invalido", "O corpo precisa ser um objeto JSON, como {\"campo\": \"valor\"}.");
+  }
+  throw r.error;
 }
