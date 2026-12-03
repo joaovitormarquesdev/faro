@@ -519,3 +519,32 @@ export async function testarProvedorRastro(provedor: string, valores: Record<str
   }
   return testarRastro(String(valores.url ?? ""), String(valores.token ?? ""));
 }
+
+// ------------------------------------------------------------ Janela do Chromium (Conexões → Rastro)
+
+export type EstadoJanela = { visivel: boolean; aberto: boolean; buscando: boolean; trocaPendente: boolean };
+
+/** Lê ou muda a janela do Chromium do Rastro. Sem Rastro ligado ou fora do ar: { erro }. */
+export async function janelaRastro(mudar?: { visivel?: boolean; abrir?: boolean }): Promise<EstadoJanela | { erro: string }> {
+  const valores = ((await integracao("rastro", "rastro")) ?? {}) as Record<string, unknown>;
+  const base = String(valores.url || process.env.RASTRO_URL || "").replace(/\/+$/, "");
+  const token = String(valores.token || process.env.RASTRO_TOKEN || "");
+  if (!base) return { erro: "O Rastro não está configurado." };
+  try {
+    const r = await fetch(`${base}/janela`, {
+      method: mudar ? "POST" : "GET",
+      headers: { "content-type": "application/json", "x-rastro-token": token },
+      body: mudar ? JSON.stringify(mudar) : undefined,
+      signal: AbortSignal.timeout(mudar?.abrir ? 30_000 : 8_000),
+      cache: "no-store",
+    });
+    const d = (await r.json().catch(() => ({}))) as Partial<EstadoJanela> & { motivo?: string };
+    if (r.status === 404) return { erro: "Este Rastro é de uma versão antiga, sem o controle da janela. Atualize e reinicie o serviço." };
+    if (r.status === 401) return { erro: EXPLICA.nao_autorizado };
+    if (d.motivo === "janela_escondida") return { erro: "O Chromium está escondido. Mostre a janela antes de abrir." };
+    if (!r.ok || typeof d.visivel !== "boolean") return { erro: `O Rastro respondeu ${r.status}.` };
+    return { visivel: d.visivel, aberto: !!d.aberto, buscando: !!d.buscando, trocaPendente: !!d.trocaPendente };
+  } catch {
+    return { erro: `O Rastro não respondeu em ${base}. Ele está rodando?` };
+  }
+}

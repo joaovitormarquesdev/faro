@@ -3,9 +3,11 @@ import Link from "next/link";
 import { Icone, type NomeIcone } from "@/components/icones";
 import { ClonarVoz } from "@/components/clonar-voz";
 import { Integracao } from "@/components/integracao";
+import { JanelaRastro } from "@/components/janela-rastro";
 import { Cabecalho } from "@/components/ui";
 import { GRUPOS, type GrupoId } from "@/lib/catalogo";
 import { resumoIntegracoes } from "@/lib/config";
+import { janelaRastro } from "@/lib/rastro";
 import { enderecosWebhook } from "@/lib/webhooks";
 
 export const metadata = { title: "Conexões" };
@@ -16,6 +18,9 @@ export default async function Conexoes({ searchParams }: { searchParams: Promise
   const { g, p } = await searchParams;
   const grupoId = (GRUPOS.some((x) => x.id === g) ? g : "checkout") as GrupoId;
   const [resumo, webhooks] = await Promise.all([resumoIntegracoes(), enderecosWebhook()]);
+  // Janela do Chromium: só na aba do Rastro (Chromium), e só se ele estiver ligado.
+  const mostrarJanela = grupoId === "rastro" && (p ?? "rastro") === "rastro" && !!resumo.rastro?.provedores.rastro;
+  const janela = mostrarJanela ? await janelaRastro() : null;
   return (
     <>
       <Cabecalho sobre="Sistema" titulo="Conexões" sub="Pagamento, WhatsApp, busca, e-mail, IA, transcrição de áudio e voz: cada um conecta o que quiser. As chaves ficam cifradas no seu banco; a tela só mostra o final delas." />
@@ -47,6 +52,11 @@ export default async function Conexoes({ searchParams }: { searchParams: Promise
         })}
       </nav>
       <Integracao grupoId={grupoId} resumo={resumo[grupoId]} escolhido={p} hrefDe={(id) => `/conexoes?g=${grupoId}&p=${id}`} webhooks={webhooks} />
+      {janela && (
+        <div className="mt-6">
+          <JanelaRastro inicial={janela} />
+        </div>
+      )}
       {grupoId === "voz" && (p ?? resumo.voz?.ativo) === "elevenlabs" && (
         <div className="mt-6">
           <ClonarVoz temElevenlabs={!!resumo.voz?.provedores.elevenlabs?.chave?.preenchido} />

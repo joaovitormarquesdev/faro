@@ -123,7 +123,7 @@ npm run build
 npm i -g pm2 && pm2 start ecosystem.config.cjs && pm2 save
 ```
 
-Na VPS sem tela, o Rastro roda escondido (`GOOGLE_MAPS_HEADLESS=1`, já no `ecosystem.config.cjs`). Se o Google pedir captcha, rode uma busca com tela no seu computador para aquecer o perfil.
+Na VPS sem tela, o Rastro roda escondido (`GOOGLE_MAPS_HEADLESS=1`, já no `ecosystem.config.cjs`). No computador, dá para mostrar ou esconder o Chromium em Conexões → Rastro, sem reiniciar. Se o Google pedir captcha, rode uma busca com tela no seu computador para aquecer o perfil.
 
 ### Docker
 
@@ -202,7 +202,7 @@ Em **Conexões**, cada provedor mostra o endereço para colar no painel dele. Se
 
 - **`better-sqlite3` não instala (npm 11 bloqueando scripts):** `npm approve-scripts better-sqlite3 prisma @prisma/engines` e `npm install` de novo.
 - **Rastro "fora do ar":** ele está rodando? `npm run tudo`, ou `npm start` dentro de `servicos/rastro`.
-- **Captcha do Google:** abra a janela do Chromium do Rastro e resolva. Diminua `RASTRO_LIMITE_HORA` no `servicos/rastro/.env`.
+- **Captcha do Google:** em Conexões → Rastro, no bloco "Janela do Chromium", clique em Mostrar e depois em Abrir janela, e resolva o captcha. Diminua `RASTRO_LIMITE_HORA` no `servicos/rastro/.env`.
 - **Imagem da tela de entrada:** troque `public/entrada.jpg` (ou use .png/.webp).
 - **Logo:** os arquivos ficam em `marca/` (símbolo em SVG) e `docs/` (PNG claro e escuro).
 

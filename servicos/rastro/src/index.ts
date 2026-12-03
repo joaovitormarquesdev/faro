@@ -35,6 +35,8 @@ const vizinhosSchema = z.object({
   perto: z.object({ lat: z.number().min(-90).max(90), lng: z.number().min(-180).max(180), raioKm: z.number().min(1).max(100) }).optional(),
 });
 
+const janelaSchema = z.object({ visivel: z.boolean().optional(), abrir: z.boolean().optional() });
+
 class HttpError extends Error {
   constructor(public readonly status: number, public readonly body: Record<string, unknown>) { super(String(body.motivo ?? status)); }
 }
@@ -145,6 +147,15 @@ async function handle(req: http.IncomingMessage, res: http.ServerResponse) {
     const { leads, parcial } = await enqueue((isCancelled, found) => runSearch({ termo: tipo, cidade, target: limite, isCancelled, found, exclude: excluded, semSite, perto }));
     const lugares = leads.map(toLugar).filter(l => !(l.placeId && excluded.has(l.placeId)) && !(l.linkMaps && excluded.has(l.linkMaps))).slice(0, limite);
     return send(res, 200, { lugares, parcial });
+  }
+
+  // Janela do Chromium (Conexões → Rastro): ver o estado, mostrar/esconder e trazer para a frente.
+  if (req.method === "GET" && url.pathname === "/janela") return send(res, 200, await mapsBrowser.estadoJanela());
+  if (req.method === "POST" && url.pathname === "/janela") {
+    const { visivel, abrir } = parse(janelaSchema, await readJson(req));
+    if (visivel !== undefined) await mapsBrowser.definirVisivel(visivel);
+    if (abrir && !(await mapsBrowser.abrirJanela())) return send(res, 409, { motivo: "janela_escondida", ...(await mapsBrowser.estadoJanela()) });
+    return send(res, 200, await mapsBrowser.estadoJanela());
   }
 
   return send(res, 404, { motivo: "rota_inexistente" });
