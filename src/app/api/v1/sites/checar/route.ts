@@ -1,7 +1,7 @@
 import { timingSafeEqual } from "node:crypto";
 
 import { erro, ok, rota } from "@/lib/api";
-import { monitoramentoLigado } from "@/lib/config";
+import { monitoramentoLigado, testeAutomaticoPausado } from "@/lib/config";
 import { checarTodos } from "@/lib/monitor";
 
 export const dynamic = "force-dynamic";
@@ -20,6 +20,8 @@ function tokenDoMonitor(req: Request) {
 
 async function rodada() {
   if (!(await monitoramentoLigado())) return erro(409, "monitoramento_desligado", "O monitoramento está desligado. Ligue no npm run setup.");
+  // Pausado em Conta → Sistema: o serviço continua chamando, mas nada é testado.
+  if (await testeAutomaticoPausado()) return ok({ pausado: true, checados: 0 });
   return ok(await checarTodos());
 }
 

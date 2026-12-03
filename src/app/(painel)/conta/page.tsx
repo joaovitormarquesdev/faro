@@ -1,8 +1,8 @@
-import { novoUsuario, removerUsuario, salvarConta, salvarOQueVende, salvarSistema, trocarSenha } from "@/acoes/material";
+import { alternarTesteAutomatico, novoUsuario, removerUsuario, salvarConta, salvarOQueVende, salvarSistema, trocarSenha } from "@/acoes/material";
 import { Confirmar, Enviar, Form } from "@/components/cliente";
 import { Expansivel, Gaveta } from "@/components/gaveta";
 import { Avatar, Cabecalho, Campo } from "@/components/ui";
-import { configGeral, configOferta, monitoramentoLigado } from "@/lib/config";
+import { configGeral, configOferta, monitoramentoLigado, testeAutomaticoPausado } from "@/lib/config";
 import { TIPOS_OFERTA } from "@/lib/oferta";
 import { db, ehSqlite } from "@/lib/db";
 import { exigirUsuario } from "@/lib/sessao";
@@ -11,7 +11,7 @@ export const metadata = { title: "Conta e sistema" };
 
 export default async function Conta() {
   const eu = await exigirUsuario();
-  const [geral, usuarios, oferta, monitor] = await Promise.all([configGeral(), db.usuario.findMany({ orderBy: { criadoEm: "asc" }, select: { id: true, nome: true, email: true } }), configOferta(), monitoramentoLigado()]);
+  const [geral, usuarios, oferta, monitor, pausado] = await Promise.all([configGeral(), db.usuario.findMany({ orderBy: { criadoEm: "asc" }, select: { id: true, nome: true, email: true } }), configOferta(), monitoramentoLigado(), testeAutomaticoPausado()]);
   const tipoOferta = TIPOS_OFERTA.find((x) => x.id === oferta.tipo) ?? TIPOS_OFERTA[0];
   return (
     <div className="max-w-[860px]">
@@ -111,6 +111,15 @@ export default async function Conta() {
             <p className="text-[13px] text-tinta-3">{monitor ? "Ligado: a tela Sites mostra se os sites dos clientes estão no ar, com gráficos." : "Desligado (opcional). Para ligar, rode npm run setup e responda s em monitoramento."}</p>
           </div>
           <span className={`selo ${monitor ? "selo-ok" : ""}`}>{monitor ? "Ligado" : "Desligado"}</span>
+          {monitor && (
+            <Form acao={alternarTesteAutomatico} className="flex w-full flex-wrap items-center gap-3 border-t border-linha pt-3">
+              <input type="hidden" name="pausar" value={pausado ? "0" : "1"} />
+              <p className="min-w-0 flex-1 text-[13px] text-tinta-3">
+                {pausado ? "Teste automático pausado: o serviço continua de pé, mas não testa nada. O Testar agora segue funcionando." : "Teste automático: o serviço testa os sites sozinho a cada 5 minutos (se você ligou no npm run setup)."}
+              </p>
+              <Enviar>{pausado ? "Retomar" : "Pausar"}</Enviar>
+            </Form>
+          )}
         </div>
         <div className="caixa flex items-center gap-3.5 px-5 py-4">
           <span className="icone-chip icone-chip-sm">

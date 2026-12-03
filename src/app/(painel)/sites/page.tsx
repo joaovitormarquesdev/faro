@@ -6,7 +6,7 @@ import { BarrasChecagens, BarrasHorizontais } from "@/components/monitor/barras"
 import { CidadeSites } from "@/components/monitor/cidade";
 import { MonitoramentoDesligado } from "@/components/monitor/desligado";
 import { Aviso, Cabecalho, quando, Vazio } from "@/components/ui";
-import { monitoramentoLigado } from "@/lib/config";
+import { monitoramentoLigado, testeAutomaticoPausado } from "@/lib/config";
 import { db } from "@/lib/db";
 import { numero, pct, uptimeDosSites } from "@/lib/monitor-leitura";
 
@@ -53,7 +53,8 @@ export default async function Sites({ searchParams }: { searchParams: Promise<{ 
   const media30 = ups.length ? Math.round((100 * ups.reduce((a, b) => a + b, 0)) / ups.length) / 100 : null;
   const tempos = monitorados.map((s) => up.get(s.id)?.mediaMs24h).filter((v): v is number => v != null);
   const tempoMedio = tempos.length ? Math.round(tempos.reduce((a, b) => a + b, 0) / tempos.length) : null;
-  const autoAtivo = !!ultimaAuto && Date.now() - ultimaAuto.criadoEm.getTime() < 20 * 60e3;
+  const pausado = await testeAutomaticoPausado();
+  const autoAtivo = !pausado && !!ultimaAuto &&Date.now() - ultimaAuto.criadoEm.getTime() < 20 * 60e3;
   const nome = (s: (typeof sites)[number]) => s.nome || s.dominio || s.url;
 
   const lista = ver === "fora" ? fora : ver === "sem" ? sites.filter((s) => !s.monitorar) : sites;
@@ -67,12 +68,12 @@ export default async function Sites({ searchParams }: { searchParams: Promise<{ 
         sub={
           <span className="inline-flex items-baseline gap-2">
             <span className={`relative -top-px size-2 shrink-0 rounded-full ${autoAtivo ? "bg-ok" : "bg-linha-forte"}`} aria-hidden="true" />
-            {autoAtivo ? `Teste automático ligado, última rodada ${quando(ultimaAuto!.criadoEm)}` : "Teste automático desligado"}
+            {pausado ? "Teste automático pausado em Conta e sistema" : autoAtivo ? `Teste automático ligado, última rodada ${quando(ultimaAuto!.criadoEm)}` : "Teste automático desligado"}
           </span>
         }
       />
 
-      {!autoAtivo && sites.length > 0 && (
+      {!autoAtivo && !pausado && sites.length > 0 && (
         <div className="mb-5">
           <Aviso>{ultimaAuto ? `O último teste automático foi ${quando(ultimaAuto.criadoEm)}.` : "Ainda não houve teste automático."} Para o Garimpo testar os sites sozinho a cada 5 minutos, rode npm run setup e responda “s” no teste automático (ou chame POST /api/v1/sites/checar num cron). Enquanto isso, use Testar agora.</Aviso>
         </div>

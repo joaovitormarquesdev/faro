@@ -37,6 +37,7 @@ async function rodada() {
     const r = await fetch(`${URL_APP}/api/v1/sites/checar`, { method: "POST", headers: { Authorization: `Bearer ${TOKEN}` }, signal: AbortSignal.timeout(280_000) });
     const d = await r.json().catch(() => ({}));
     if (!r.ok) console.log(`${hora()} ✗ ${r.status} ${d.mensagem ?? ""}`);
+    else if (d.pausado) console.log(`${hora()} · pausado em Conta e sistema, nada testado`);
     else console.log(`${hora()} ✓ ${d.checados} sites: ${d.noAr} no ar, ${d.fora} fora${d.mudaram?.length ? ` · ${d.mudaram.length} mudaram` : ""}`);
   } catch (e) {
     console.log(`${hora()} ✗ sistema não respondeu em ${URL_APP} (${e instanceof Error ? e.message : e}). Tento de novo na próxima.`);
