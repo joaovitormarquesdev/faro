@@ -8,7 +8,7 @@ import { MonitoramentoDesligado } from "@/components/monitor/desligado";
 import { Aviso, Cabecalho, quando, Vazio } from "@/components/ui";
 import { monitoramentoLigado } from "@/lib/config";
 import { db } from "@/lib/db";
-import { pct, uptimeDosSites } from "@/lib/monitor-leitura";
+import { numero, pct, uptimeDosSites } from "@/lib/monitor-leitura";
 
 export const metadata = { title: "Sites" };
 
@@ -74,7 +74,7 @@ export default async function Sites({ searchParams }: { searchParams: Promise<{ 
 
       {!autoAtivo && sites.length > 0 && (
         <div className="mb-5">
-          <Aviso>{ultimaAuto ? `O último teste automático foi ${quando(ultimaAuto.criadoEm)}.` : "Ainda não houve teste automático."} O teste a cada 5 minutos chega no próximo passo; enquanto isso, use Testar agora.</Aviso>
+          <Aviso>{ultimaAuto ? `O último teste automático foi ${quando(ultimaAuto.criadoEm)}.` : "Ainda não houve teste automático."} Para o Garimpo testar os sites sozinho a cada 5 minutos, rode npm run setup e responda “s” no teste automático (ou chame POST /api/v1/sites/checar num cron). Enquanto isso, use Testar agora.</Aviso>
         </div>
       )}
 
@@ -87,7 +87,7 @@ export default async function Sites({ searchParams }: { searchParams: Promise<{ 
               <p className="rotulo">No ar</p>
               <p className="num mt-2 text-[28px] font-medium leading-none text-ok">
                 {noAr.length}
-                <span className="ml-1.5 text-[15px] font-normal text-tinta-3">de {monitorados.length}</span>
+                <span className="ml-1.5 font-sans text-[15px] font-normal text-tinta-3">de {monitorados.length}</span>
               </p>
             </div>
             <div className="caixa hachura p-4 sm:p-5">
@@ -96,11 +96,11 @@ export default async function Sites({ searchParams }: { searchParams: Promise<{ 
             </div>
             <div className="caixa hachura p-4 sm:p-5">
               <p className="rotulo">Disponibilidade em 30 dias</p>
-              <p className="num mt-2 text-[22px] font-medium leading-none">{pct(media30)}</p>
+              <p className={`mt-2 text-[28px] font-medium leading-none ${numero(pct(media30))}`}>{pct(media30)}</p>
             </div>
             <div className="caixa hachura p-4 sm:p-5">
               <p className="rotulo">Tempo médio de resposta</p>
-              <p className="num mt-2 text-[22px] font-medium leading-none">{tempoMedio == null ? "sem dados" : `${tempoMedio} ms`}</p>
+              <p className={`mt-2 text-[28px] font-medium leading-none ${tempoMedio == null ? "text-tinta-3" : "num"}`}>{tempoMedio == null ? "sem dados" : `${tempoMedio} ms`}</p>
             </div>
           </section>
 
@@ -183,7 +183,7 @@ export default async function Sites({ searchParams }: { searchParams: Promise<{ 
                         <dl className="mt-2 grid grid-cols-4 gap-2 text-[12px]">
                           <div>
                             <dt className="text-tinta-3">Resposta</dt>
-                            <dd className="num font-medium">{s.ultimoMs != null ? `${s.ultimoMs} ms` : "sem"}</dd>
+                            <dd className={`font-medium ${s.ultimoMs != null ? "num" : "text-tinta-3"}`}>{s.ultimoMs != null ? `${s.ultimoMs} ms` : "sem"}</dd>
                           </div>
                           {(
                             [
@@ -194,7 +194,7 @@ export default async function Sites({ searchParams }: { searchParams: Promise<{ 
                           ).map(([r, v]) => (
                             <div key={r}>
                               <dt className="text-tinta-3">{r}</dt>
-                              <dd className={`num font-medium ${tomUptime(v)}`}>{pct(v)}</dd>
+                              <dd className={`font-medium ${numero(pct(v))} ${tomUptime(v)}`}>{pct(v)}</dd>
                             </div>
                           ))}
                         </dl>

@@ -136,3 +136,32 @@ export async function testarSite(siteId: string) {
   await registrarChecagem(siteId, r, "manual");
   return r;
 }
+
+/** Checagens guardadas por 31 dias (como limpar_checagens do painel); quedas ficam. */
+export const DIAS_GUARDADOS = 31;
+const SIMULTANEOS = 5;
+
+/**
+ * Rodada automática: testa todos os sites com "monitorar" ligado, 5 de cada vez,
+ * grava como "agendada" e apaga checagens antigas. Chamada por POST /api/v1/sites/checar
+ * (serviço servicos/monitor a cada 5 min, ou um cron da hospedagem).
+ */
+export async function checarTodos() {
+  const sites = await db.site.findMany({ where: { monitorar: true }, select: { id: true, url: true } });
+  const fila = [...sites];
+  const resumo = { checados: 0, noAr: 0, fora: 0, mudaram: [] as { siteId: string; agora: string }[] };
+  await Promise.all(
+    Array.from({ length: Math.min(SIMULTANEOS, fila.length) }, async () => {
+      for (let s = fila.shift(); s; s = fila.shift()) {
+        const r = await checar(s.url);
+        const g = await registrarChecagem(s.id, r, "agendada");
+        resumo.checados++;
+        if (r.ok) resumo.noAr++;
+        else resumo.fora++;
+        if (g?.mudou && g.antes) resumo.mudaram.push({ siteId: s.id, agora: g.agora });
+      }
+    }),
+  );
+  const { count: apagadas } = await db.siteChecagem.deleteMany({ where: { criadoEm: { lt: new Date(Date.now() - DIAS_GUARDADOS * 86400e3) } } });
+  return { ...resumo, apagadas };
+}

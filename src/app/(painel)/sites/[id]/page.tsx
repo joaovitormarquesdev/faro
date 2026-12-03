@@ -10,7 +10,7 @@ import { monitoramentoLigado } from "@/lib/config";
 import { Caixa, dataHora, quando } from "@/components/ui";
 import { db } from "@/lib/db";
 import { brl } from "@/lib/etapas";
-import { duracao, pct, PERIODOS, serieResposta, uptimeDosSites, type Periodo } from "@/lib/monitor-leitura";
+import { duracao, numero, pct, PERIODOS, serieResposta, uptimeDosSites, type Periodo } from "@/lib/monitor-leitura";
 
 export const metadata = { title: "Site" };
 
@@ -117,7 +117,7 @@ export default async function Site({ params, searchParams }: { params: Promise<{
               ).map(([r, v]) => (
                 <div key={r}>
                   <dt className="text-[12.5px] text-tinta-3">{r}</dt>
-                  <dd className="num mt-0.5 text-[18px] font-semibold">{v}</dd>
+                  <dd className={`mt-0.5 text-[18px] font-semibold ${numero(v)}`}>{v}</dd>
                 </div>
               ))}
             </dl>

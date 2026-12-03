@@ -1,7 +1,7 @@
 /**
  * "Saúde dos sites": uma coluna por site em perspectiva isométrica, em SVG no servidor.
  * Portado do painel-crm-sites (MIT): sites/CidadeIsometrica.tsx e sites/tipos.ts.
- * Altura = tempo de resposta; cor = estado; fora do ar fica na frente com rótulo.
+ * Altura = tempo de resposta; cor = estado; fora do ar fica na frente com um alerta.
  * (A versão 3D do painel usa three.js, que o Garimpo não tem.)
  */
 export type ColunaSite = { id: string; nome: string; cliente: string; status: "NO_AR" | "FORA" | null; ms: number | null };
@@ -53,11 +53,12 @@ export function CidadeSites({ colunas }: { colunas: ColunaSite[] }) {
             <polygon points={`${x - l},${y} ${x},${y + a} ${x},${y + a - h} ${x - l},${y - h}`} fill={k} opacity="0.78" />
             <polygon points={`${x + l},${y} ${x},${y + a} ${x},${y + a - h} ${x + l},${y - h}`} fill={k} opacity="0.58" />
             <polygon points={`${x},${y - a - h} ${x + l},${y - h} ${x},${y + a - h} ${x - l},${y - h}`} fill={k} />
+            {/* Alerta redondo (não um selo largo): cabe mesmo com colunas vizinhas fora do ar. */}
             {fora && (
-              <g>
-                <rect x={x - 46} y={y - h - a - 30} width="92" height="22" rx="11" fill={COR_ROTULO_FORA} />
-                <text x={x} y={y - h - a - 15} textAnchor="middle" fontSize="11.5" fontWeight="600" fill="#fff">
-                  Fora do ar
+              <g aria-hidden="true">
+                <circle cx={x} cy={y - h - a - 16} r="10" fill={COR_ROTULO_FORA} stroke="var(--color-superficie)" strokeWidth="2" />
+                <text x={x} y={y - h - a - 12} textAnchor="middle" fontSize="13" fontWeight="700" fill="#fff">
+                  !
                 </text>
               </g>
             )}
