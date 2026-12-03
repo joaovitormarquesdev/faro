@@ -10,9 +10,11 @@ export const GET = rota<{ arquivo: string }>(async (req, _q, { arquivo }) => {
   const total = m.dados.length;
   const faixa = req.headers.get("range")?.match(/bytes=(\d*)-(\d*)/);
   const base = { "content-type": m.mime, "accept-ranges": "bytes", "cache-control": "private, max-age=86400" };
-  if (faixa) {
-    const ini = faixa[1] ? Number(faixa[1]) : 0;
-    const fim = faixa[2] ? Math.min(Number(faixa[2]), total - 1) : total - 1;
+  if (faixa && (faixa[1] || faixa[2])) {
+    // "bytes=-500" = os últimos 500 bytes.
+    const ini = faixa[1] ? Number(faixa[1]) : Math.max(0, total - Number(faixa[2]));
+    const fim = faixa[1] && faixa[2] ? Math.min(Number(faixa[2]), total - 1) : total - 1;
+    if (ini >= total || ini > fim) return new Response(null, { status: 416, headers: { ...base, "content-range": `bytes */${total}` } });
     return new Response(new Uint8Array(m.dados.subarray(ini, fim + 1)), { status: 206, headers: { ...base, "content-range": `bytes ${ini}-${fim}/${total}`, "content-length": String(fim - ini + 1) } });
   }
   return new Response(new Uint8Array(m.dados), { headers: { ...base, "content-length": String(total) } });
