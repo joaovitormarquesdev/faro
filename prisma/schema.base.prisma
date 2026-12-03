@@ -78,6 +78,8 @@ model Negocio {
   eventos            Evento[]
   previas            Previa[]
   cobrancas          Cobranca[]
+  /// Virou cliente (pós-venda).
+  cliente            Cliente?
 
   @@index([etapa])
   @@index([whatsapp])
@@ -317,6 +319,77 @@ model Gasto {
   @@index([criadoEm])
   @@index([negocioId])
   @@index([chaveId])
+}
+
+// ------------------------------------------------------------ Pós-venda
+// Ideia dos campos: painel-crm-sites (github.com/d1g4odev/painel-crm-sites, MIT).
+
+/// Quem comprou. Nasce de um negócio FECHADO ("Virar cliente") ou à mão.
+model Cliente {
+  id             String        @id @default(cuid())
+  /// Negócio de origem (opcional: cliente manual não tem).
+  negocioId      String?       @unique
+  negocio        Negocio?      @relation(fields: [negocioId], references: [id], onDelete: SetNull)
+  nome           String
+  /// PF | PJ
+  tipoPessoa     String        @default("PJ")
+  /// CPF ou CNPJ, só dígitos (validado pelo dígito verificador).
+  documento      String?
+  /// Quem assina pela empresa (PJ).
+  representante  String?
+  email          String?
+  /// Só dígitos, como no Negocio.
+  whatsapp       String?
+  cidade         String?
+  endereco       String?
+  /// Mensalidade combinada, em centavos (a cobrança recorrente ainda não existe).
+  valorMensal    Int?
+  /// Dia do mês em que a mensalidade vence (1-28).
+  diaVencimento  Int?
+  inicioEm       DateTime?
+  /// ATIVO | PAUSADO | ENCERRADO
+  status         String        @default("ATIVO")
+  observacoes    String?
+  criadoEm       DateTime      @default(now())
+  atualizadoEm   DateTime      @updatedAt
+  sites          Site[]
+  notas          NotaCliente[]
+
+  @@index([status])
+  @@index([criadoEm])
+}
+
+/// Site entregue a um cliente.
+model Site {
+  id               String    @id @default(cuid())
+  clienteId        String
+  cliente          Cliente   @relation(fields: [clienteId], references: [id], onDelete: Cascade)
+  nome             String?
+  url              String
+  dominio          String?
+  /// Hospedagem ou plataforma (Vercel, Hostinger, WordPress...).
+  plataforma       String?
+  entregueEm       DateTime?
+  /// Centavos.
+  valorImplantacao Int?
+  observacoes      String?
+  criadoEm         DateTime  @default(now())
+  atualizadoEm     DateTime  @updatedAt
+
+  @@index([clienteId])
+}
+
+/// Anotação na ficha do cliente.
+model NotaCliente {
+  id         String   @id @default(cuid())
+  clienteId  String
+  cliente    Cliente  @relation(fields: [clienteId], references: [id], onDelete: Cascade)
+  texto      String
+  agente     String   @default("VOCE")
+  agenteNome String?
+  criadoEm   DateTime @default(now())
+
+  @@index([clienteId, criadoEm])
 }
 
 /// Cada busca feita no Rastro (painel ou API). Nada se perde: é a memória de
