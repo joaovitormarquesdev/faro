@@ -7,7 +7,7 @@ import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 
 import { IconeFonte } from "@/components/fontes-rastro";
 import { IconeNegocio } from "@/components/icone-negocio";
-import { MiraGarimpo, type AlvoMira } from "@/components/mira-garimpo";
+import { MiraFaro, type AlvoMira } from "@/components/mira-faro";
 import { adicionarLugar, apagarBusca, marcarStatusNoMapa } from "@/acoes/operacao";
 import {
   ehQuente,
@@ -57,7 +57,7 @@ export function PainelOportunidades({ pistas, buscas: buscasIniciais, total, cor
     };
   }, [roteador]);
   const [buscas, setBuscas] = useState(buscasIniciais);
-  // Buscas novas do servidor (ex.: depois de garimpar ao redor) entram na lista.
+  // Buscas novas do servidor (ex.: depois de farejar ao redor) entram na lista.
   const [buscasRecebidas, setBuscasRecebidas] = useState(buscasIniciais);
   if (buscasRecebidas !== buscasIniciais) {
     setBuscasRecebidas(buscasIniciais);
@@ -287,7 +287,7 @@ export function PainelOportunidades({ pistas, buscas: buscasIniciais, total, cor
   };
   const daPagina = filtrados.slice(pagina * POR_PAGINA, (pagina + 1) * POR_PAGINA);
 
-  // Garimpar ao redor: o alvo segue o negócio clicado enquanto a mira está aberta e parada.
+  // Farejar ao redor: o alvo segue o negócio clicado enquanto a mira está aberta e parada.
   const [mira, setMira] = useState<{ aberta: boolean; alvo: AlvoMira | null; raioKm: number; rodando: boolean }>({ aberta: false, alvo: null, raioKm: 10, rodando: false });
   const miraRef = useRef<HTMLDivElement>(null);
   const alvoDe = (l: LugarBusca): AlvoMira | null =>
@@ -340,7 +340,7 @@ export function PainelOportunidades({ pistas, buscas: buscasIniciais, total, cor
             className={`btn btn-sm mb-3 w-full ${eAlvo ? "btn-linha" : "btn-acao"}`}
             style={eAlvo ? { borderColor: "#f97316", color: "#f97316" } : undefined}
           >
-            <Crosshair className="h-3.5 w-3.5" /> {eAlvo ? "É o alvo: ajuste a mira embaixo do mapa" : "Garimpar ao redor deste"}
+            <Crosshair className="h-3.5 w-3.5" /> {eAlvo ? "É o alvo: ajuste a mira embaixo do mapa" : "Farejar ao redor deste"}
           </button>
         )}
         <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-tinta-3">Pistas</p>
@@ -378,7 +378,7 @@ export function PainelOportunidades({ pistas, buscas: buscasIniciais, total, cor
   if (!todos.length) {
     return (
       <div className="caixa flex flex-col items-start gap-3 p-8">
-        <p className="display text-[20px]">Nada garimpado ainda</p>
+        <p className="display text-[20px]">Nada farejado ainda</p>
         <p className="max-w-[520px] text-[14px] text-tinta-3">
           Toda busca no Rastro fica guardada aqui, com todos os lugares que ela trouxe, mesmo os que você não pôs na esteira. Com o tempo vira o mapa de onde você já
           procurou e de quem ainda ninguém abordou.
@@ -424,7 +424,7 @@ export function PainelOportunidades({ pistas, buscas: buscasIniciais, total, cor
           ))}
         </p>
         <button type="button" className="btn btn-acao btn-sm" onClick={() => abrirMira(selecionadoId ? todos.find((x) => idLugar(x) === selecionadoId) : null)} aria-expanded={mira.aberta}>
-          <Crosshair className="h-3.5 w-3.5" /> Garimpar mais
+          <Crosshair className="h-3.5 w-3.5" /> Farejar mais
         </button>
       </div>
 
@@ -459,7 +459,7 @@ export function PainelOportunidades({ pistas, buscas: buscasIniciais, total, cor
 
       {mira.aberta && (
         <div ref={miraRef} className="scroll-mt-4">
-          <MiraGarimpo
+          <MiraFaro
             alvo={mira.alvo}
             raioKm={mira.raioKm}
             aoMudarRaio={(km) => setMira((m) => ({ ...m, raioKm: km }))}

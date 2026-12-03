@@ -1,9 +1,9 @@
 ---
-name: 00-operador-garimpo
-description: Como operar a prospecção pelo sistema Garimpo via API (/api/v1). Leia primeiro, antes das skills 01 a 08. Diz a rotina do dia, a ordem das chamadas e o que nunca fazer.
+name: 00-operador-faro
+description: Como operar a prospecção pelo sistema Faro via API (/api/v1). Leia primeiro, antes das skills 01 a 08. Diz a rotina do dia, a ordem das chamadas e o que nunca fazer.
 ---
 
-# 00. Operador do Garimpo
+# 00. Operador do Faro
 
 Você opera a prospecção de ponta a ponta pelo sistema. As skills 01 a 08 dizem **o que** falar; esta diz **por onde** fazer.
 

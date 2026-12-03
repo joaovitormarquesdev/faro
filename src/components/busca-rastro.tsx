@@ -21,7 +21,7 @@ function Buscar() {
   return (
     <button type="submit" disabled={pending} className="btn btn-acao btn-lg h-12 shrink-0 px-6">
       <Search className="h-4 w-4" />
-      {pending ? "Garimpando…" : "Buscar"}
+      {pending ? "Farejando…" : "Buscar"}
     </button>
   );
 }
@@ -34,7 +34,7 @@ function Carregando() {
       <div className="caixa hachura flex items-center gap-5 p-5">
         <Mascote tamanho={72} estado="working" />
         <div>
-          <p className="display text-[18px]">Garimpando no Google Maps…</p>
+          <p className="display text-[18px]">Farejando no Google Maps…</p>
           <p className="mt-1 text-[14px] text-tinta-3">Todas as fontes ligadas procuram juntas e os repetidos viram um só. As APIs respondem em segundos; o Rastro percorre o Maps como uma pessoa e pode levar até 3 min.</p>
         </div>
       </div>

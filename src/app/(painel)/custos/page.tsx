@@ -199,7 +199,7 @@ export default async function Custos({ searchParams }: { searchParams: Promise<{
         <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
           <div>
             <h2 className="text-[17px]">Agentes externos</h2>
-            <p className="mt-1 max-w-[70ch] text-[13px] text-tinta-3">Claude Code, OpenClaw, n8n, Codex… gastam na conta de quem os roda. O Garimpo conta as chamadas de cada chave e soma os tokens que o agente reportar.</p>
+            <p className="mt-1 max-w-[70ch] text-[13px] text-tinta-3">Claude Code, OpenClaw, n8n, Codex… gastam na conta de quem os roda. O Faro conta as chamadas de cada chave e soma os tokens que o agente reportar.</p>
           </div>
           <Link href="/chaves" className="btn btn-linha btn-sm">
             Chaves de API
@@ -237,7 +237,7 @@ export default async function Custos({ searchParams }: { searchParams: Promise<{
         )}
         <Expansivel icone="codigo" titulo="Fazer o agente reportar o que gasta" resumo="Cole isto no prompt do seu agente" acao="Ver">
           <div className="flex flex-col gap-3 text-[14px]">
-            <p className="text-tinta-2">No fim de cada rodada, o agente manda os tokens que gastou. Se ele souber o custo em dólar, manda junto; se não, o Garimpo calcula pela tabela de preços.</p>
+            <p className="text-tinta-2">No fim de cada rodada, o agente manda os tokens que gastou. Se ele souber o custo em dólar, manda junto; se não, o Faro calcula pela tabela de preços.</p>
             <pre className="num overflow-x-auto rounded-xl bg-rebaixo p-4 text-[12.5px] leading-relaxed">{`Ao terminar cada rodada, reporte o seu gasto:
 POST ${base}/api/v1/custos
 Authorization: Bearer <SUA CHAVE gar_>

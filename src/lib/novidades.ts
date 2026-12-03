@@ -1,18 +1,30 @@
 /**
- * Novidades do Garimpo: o que mudou em cada versão, em português de gente.
+ * Novidades do Faro: o que mudou em cada versão, em português de gente.
  * A mais nova primeiro. O topo do painel avisa quando tem uma que você ainda não viu.
  */
 export type Novidade = { versao: string; data: string; titulo: string; itens: string[] };
 
 export const NOVIDADES: Novidade[] = [
   {
+    versao: "0.4",
+    data: "2026-12-03",
+    titulo: "Agora é Faro: pós-venda, monitoramento e nome novo",
+    itens: [
+      "Nome, logo e mascote novos. O Faro começou como fork do Garimpo, do Matheus Mongarde.",
+      "Clientes: negócio fechado vira cliente, com ficha, sites, mensalidade e anotações.",
+      "Monitoramento: o Faro testa se os sites dos clientes estão no ar, com teste automático opcional.",
+      "Janela do Chromium: mostre ou esconda o Rastro em Conexões → Rastro.",
+      "CNPJ com letras (formato novo da Receita) já é aceito.",
+    ],
+  },
+  {
     versao: "0.3",
     data: "2026-12-03",
-    titulo: "O Garimpo foi aprimorado: território, mira e prévias no ar",
+    titulo: "Território, mira e prévias no ar (Garimpo)",
     itens: [
       "Todas as fontes buscam juntas (Rastro, Google Places, Serper e OpenStreetMap) e o repetido vira um lugar só.",
       "Toda busca fica guardada em Oportunidades, com o mapa de calor e o raio-x de quem ainda ninguém abordou.",
-      "Garimpar ao redor: clique num negócio, escolha 5, 10, 20 ou 50 km e os nichos, e o Garimpo varre a área.",
+      "Farejar ao redor: clique num negócio, escolha 5, 10, 20 ou 50 km e os nichos, e o Faro varre a área.",
       "O Rastro ficou bem mais rápido: lê a lista do Maps direto do JSON, sem abrir lugar por lugar.",
       "Prévias no Cloudflare Pages: cada prévia vira um site próprio, no ar mesmo com o seu computador desligado.",
       "Vende qualquer coisa: diga o que você vende (site, marketing, produto, serviço…) e a chance no mapa e a IA se ajustam.",

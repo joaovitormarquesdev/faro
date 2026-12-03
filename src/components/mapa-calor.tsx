@@ -73,14 +73,14 @@ export function MapaCalor({ html, cliques }: { html: string; cliques: Clique[] }
   const doc = useMemo(
     () =>
       html +
-      `<script>(function(){function m(){parent.postMessage({garimpoAltura:Math.max(document.documentElement.scrollHeight,document.body?document.body.scrollHeight:0)},"*")}addEventListener("load",m);setTimeout(m,600);setTimeout(m,2000);try{new ResizeObserver(m).observe(document.documentElement)}catch(e){}})();</script>`,
+      `<script>(function(){function m(){parent.postMessage({faroAltura:Math.max(document.documentElement.scrollHeight,document.body?document.body.scrollHeight:0)},"*")}addEventListener("load",m);setTimeout(m,600);setTimeout(m,2000);try{new ResizeObserver(m).observe(document.documentElement)}catch(e){}})();</script>`,
     [html],
   );
 
   useEffect(() => {
     const ouvir = (e: MessageEvent) => {
       if (e.source !== quadro.current?.contentWindow) return;
-      const h = Number((e.data as { garimpoAltura?: number })?.garimpoAltura);
+      const h = Number((e.data as { faroAltura?: number })?.faroAltura);
       if (h > 100) setAltura(Math.min(h, 30000));
     };
     window.addEventListener("message", ouvir);

@@ -5,7 +5,7 @@ services:
     build: .
     env_file: .env
     environment:
-      DATABASE_URL: ${DATABASE_URL:-file:./dados/garimpo.db}
+      DATABASE_URL: ${DATABASE_URL:-file:./dados/faro.db}
       RASTRO_URL: http://rastro:4310
       WHATSAPP_URL: http://whatsapp:4320
       VOZ_URL: http://voz:4330

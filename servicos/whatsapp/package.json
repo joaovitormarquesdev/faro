@@ -1,8 +1,8 @@
 {
-  "name": "garimpo-whatsapp",
+  "name": "faro-whatsapp",
   "version": "0.1.0",
   "private": true,
-  "description": "WhatsApp do Garimpo (Baileys, conexão por QR code)",
+  "description": "WhatsApp do Faro (Baileys, conexão por QR code)",
   "type": "module",
   "scripts": {
     "start": "tsx src/index.ts",

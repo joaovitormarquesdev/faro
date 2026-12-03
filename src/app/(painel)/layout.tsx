@@ -64,7 +64,6 @@ export default async function LayoutPainel({ children }: { children: React.React
       nome: "Comunidade",
       itens: [
         { href: "/obrigado", nome: "Obrigado e novidades", icone: "estrela" as const },
-        { href: "/pedagio", nome: "Pedágio", icone: "pedagio" as const },
       ],
     },
   ];

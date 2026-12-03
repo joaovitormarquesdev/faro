@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/logo-escuro.png">
-  <img src="docs/logo.png" alt="garimpo" width="320">
+  <img src="docs/logo.png" alt="faro" width="320">
 </picture>
 
 **Prospecção do começo ao fim: do Google Maps ao Pix, sem planilha no meio.**
@@ -20,30 +20,19 @@ Acha o negócio, gera a prévia, conversa no WhatsApp, rastreia o clique e cobra
 
 <a href="#instalação-rápida"><img src="https://img.shields.io/badge/%E2%AC%87%20Como%20instalar-1b1f26?style=for-the-badge" alt="Como instalar" height="44" /></a>
 &nbsp;
-<a href="https://chat.whatsapp.com/GBKvnYBUEaaBqsJtzibh4r?s=cl&p=i&iam=2"><img src="https://img.shields.io/badge/Comunidade%20no%20WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="Comunidade no WhatsApp" height="44" /></a>
+<a href="https://github.com/joaovitormarquesdev/faro"><img src="https://img.shields.io/badge/%E2%AD%90%20Dar%20uma%20estrela-e3ad35?style=for-the-badge" alt="Dar uma estrela" height="44" /></a>
 
 </div>
 
-## 🚧 Pedágio
-
-O Garimpo é grátis para sempre. O pedágio não custa nada, só faz isso aqui antes de instalar:
-
-- [ ] [Seguir o @mongarde_ no X](https://x.com/mongarde_)
-- [ ] [Cadastrar seu projeto no ranking do Mamãe Virei Dev](https://mamaevireidev.com.br)
-- [ ] [Dar uma estrela no Clara Finance](https://github.com/cesaroeduardo/clara-finance?utm_source=mamaevireidev&utm_medium=ranking&utm_campaign=clara-finance&mvd_cid=zVTQdltE9CLQS7Yf), projeto de um amigo
-- [ ] [Visitar o deidegraca.com.br](https://deidegraca.com.br)
-- [ ] [Entrar na comunidade do X no WhatsApp](https://chat.whatsapp.com/GBKvnYBUEaaBqsJtzibh4r?s=cl&p=i&iam=2)
-- [ ] ⭐ Dar uma estrela aqui no Garimpo
-
-Dentro do sistema, a seção **Pedágio** tem os mesmos links. E se o Garimpo te ajudou, [me paga um cafezinho](https://deidegraca.com.br) ☕.
+> **Faro** começou como um fork do [Garimpo](https://github.com/matheusmongarde/garimpo), do [Matheus Mongarde](https://github.com/matheusmongarde). Obrigado pela base, Matheus! Daqui em diante, o Faro segue o próprio caminho: pós-venda, monitoramento dos sites dos clientes e o que mais vier.
 
 ## Instalação rápida
 
 Precisa do [Node.js 20.19+](https://nodejs.org) (Mac, Windows ou Linux).
 
 ```bash
-git clone https://github.com/matheusmongarde/garimpo.git
-cd garimpo
+git clone https://github.com/joaovitormarquesdev/faro.git
+cd faro
 npm install
 npm run setup     # escolhe o banco, gera o .env, instala Rastro e WhatsApp
 npm run tudo      # sobe o sistema + Rastro + WhatsApp + voz
@@ -53,13 +42,22 @@ Abra **http://localhost:3000**. A primeira tela cria a sua conta (nome, e-mail, 
 
 > Sem paciência? `npm install && npm run dev` já funciona com banco local, sem setup nenhum. Rastro e WhatsApp você liga depois.
 
-**Já tem o Garimpo instalado?** Pare o sistema, faça uma cópia da pasta `dados` e rode `git pull && npm install && npm run setup && npm run tudo`. O banco não é mexido, só ganha colunas e tabelas novas. A página **Obrigado e novidades** avisa quando sai versão nova.
+**Já tem o Faro instalado?** Pare o sistema, faça uma cópia da pasta `dados` e rode `git pull && npm install && npm run setup && npm run tudo`. O banco não é mexido, só ganha colunas e tabelas novas. A página **Obrigado e novidades** avisa quando sai versão nova.
 
 ## Atualizações
 
+- **03/12/2026 · Faro v0.4: nome novo, pós-venda e monitoramento.**
+  - **Faro:** nome, logo e mascote novos (uma raposa: faro para achar cliente). O banco antigo `dados/garimpo.db` vira `dados/faro.db` sozinho.
+  - **Clientes:** negócio fechado vira cliente, com ficha, sites, mensalidade e anotações.
+  - **Monitoramento:** o Faro testa se os sites dos clientes estão no ar, com teste automático opcional a cada 5 minutos.
+  - **Janela do Chromium:** mostre ou esconda o Rastro em Conexões → Rastro, e abra a janela para resolver um captcha.
+  - **CNPJ com letras:** o formato novo da Receita (julho de 2026) já é aceito.
+
+As versões abaixo são do Garimpo original:
+
 - **03/12/2026 · v0.3: território, mira, prévias no ar e rastreamento.**
   - **Mapa de oportunidades:** toda busca fica guardada, com mapa de calor e o raio-x de quem ninguém abordou ainda.
-  - **Garimpar ao redor:** clique num negócio no mapa, escolha 5, 10, 20 ou 50 km e os nichos (mesmo tipo, outros, mistura ou os seus), e o Garimpo varre a área.
+  - **Farejar ao redor:** clique num negócio no mapa, escolha 5, 10, 20 ou 50 km e os nichos (mesmo tipo, outros, mistura ou os seus), e o Faro varre a área.
   - **Rastro mais rápido:** lê a lista do Maps direto do JSON, sem abrir lugar por lugar. Ao estourar o tempo, devolve o que já achou em vez de perder tudo.
   - **"Só sem site" de verdade:** Instagram, Facebook, Linktree e WhatsApp não contam como site, e o link aparece clicável no cartão.
   - **Todas as fontes juntas:** Rastro, Google Places, Serper e OpenStreetMap buscam ao mesmo tempo, com o ícone de cada uma, e o repetido vira um lugar só.
@@ -79,7 +77,7 @@ Sistema de prospecção completo, aberto e grátis. Você baixa, sobe onde quise
 ## O que o sistema reúne
 
 - **Rastro:** acha negócios no Google Maps com um navegador de verdade, junto com Google Places, Serper e OpenStreetMap.
-- **Oportunidades:** o mapa de tudo que você já garimpou, com mapa de calor, filtros e o **Garimpar ao redor** (raio de 5 a 50 km a partir de um negócio).
+- **Oportunidades:** o mapa de tudo que você já farejou, com mapa de calor, filtros e o **Farejar ao redor** (raio de 5 a 50 km a partir de um negócio).
 - **Esteira:** cada negócio anda sozinho: encontrado → prévia pronta → contatado → respondeu → fechado.
 - **Prévias:** importe **qualquer página HTML** e ela vira modelo. Cada negócio ganha um link com o nome, telefone, nota e endereço dele, no painel ou no **Cloudflare Pages**.
 - **Rastreamento:** quem abriu, onde clicou (mapa de calor), até onde rolou e quanto tempo ficou em cada prévia.
@@ -95,7 +93,7 @@ Sistema de prospecção completo, aberto e grátis. Você baixa, sobe onde quise
 ## Prévias no Cloudflare Pages
 
 1. **Conexões → Publicação → Cloudflare Pages.** O botão **Criar o token no Cloudflare** abre a tela do Cloudflare já com a permissão certa: **Account → Cloudflare Pages → Edit**.
-2. Cole o **API token** e o **Account ID** e clique em **Testar**. O projeto (`garimpo-previas`, ou o nome que você escolher) é criado na primeira publicação.
+2. Cole o **API token** e o **Account ID** e clique em **Testar**. O projeto (`faro-previas`, ou o nome que você escolher) é criado na primeira publicação.
 3. Em cada prévia, **Publicar no Cloudflare**. Ou ligue **publicar sozinho cada prévia nova**.
 
 O link que vai para o cliente passa a ser o do Cloudflare, e descartar a prévia tira ela do ar lá também. O primeiro acesso a um endereço novo pode levar 1 ou 2 minutos (o Cloudflare emite o certificado).
@@ -106,7 +104,7 @@ O link que vai para o cliente passa a ser o do Cloudflare, e descartar a prévia
 
 | Onde roda | Banco | `DATABASE_URL` |
 | --- | --- | --- |
-| Seu computador, VPS | SQLite (arquivo em `dados/`) | `file:./dados/garimpo.db` |
+| Seu computador, VPS | SQLite (arquivo em `dados/`) | `file:./dados/faro.db` |
 | Vercel, ou quer na nuvem | Postgres (Supabase, Neon…) | `postgresql://usuario:senha@host:5432/postgres` |
 
 Trocou a URL? Rode `npm run db` (gera o cliente e cria as tabelas).
@@ -157,7 +155,7 @@ A prévia fica em `/p/{link}`, conta as visitas e sai do ar depois de 30 dias (a
 ```
 Você opera a prospecção pelo sistema em https://SEU-ENDERECO.
 1. Leia GET /api/v1 (o mapa da API) e GET /api/v1/skills?conteudo=1.
-2. Siga a skill 00-operador-garimpo e as de prospecção.
+2. Siga a skill 00-operador-faro e as de prospecção.
 3. Use sempre o header Authorization: Bearer <CHAVE>.
 ```
 
@@ -229,18 +227,20 @@ skills/            skills que entram na instalação
 
 ## Dados e segurança
 
-- O banco local fica em `dados/garimpo.db`. Faça backup da pasta `dados/` antes de atualizar.
+- O banco local fica em `dados/faro.db`. Faça backup da pasta `dados/` antes de atualizar.
 - **Não publique `dados/`, o `.env`, tokens, chaves ou sessões do WhatsApp** em commits, pacotes ou capturas de tela.
 - As chaves das conexões ficam cifradas (AES-256) no seu banco; a tela só mostra o final delas.
 - As prévias rodam isoladas (sandbox): o HTML importado não alcança o painel. O rastreamento não usa cookie nem guarda dado pessoal de quem visita.
 
 ## Projeto
 
-Este repositório é um fork do [Garimpo](https://github.com/matheusmongarde/garimpo), criado por [Matheus Mongarde](https://github.com/matheusmongarde). O fork é mantido por [João Vitor Marques](https://github.com/joaovitormarquesdev) e acrescenta o pós-venda (clientes e sites), o monitoramento dos sites e o controle da janela do Chromium do Rastro.
+O Faro é mantido por [João Vitor Marques](https://github.com/joaovitormarquesdev). Começou como fork do [Garimpo](https://github.com/matheusmongarde/garimpo), criado por [Matheus Mongarde](https://github.com/matheusmongarde), e a base do sistema é dele.
+
+Ideias, problemas e PRs são bem-vindos nas [issues](https://github.com/joaovitormarquesdev/faro/issues).
 
 ### Licença
 
-- **Este fork:** [AGPL-3.0](LICENSE). Quem usar, mudar ou oferecer o sistema como serviço pela internet precisa publicar o código, também como AGPL-3.0.
+- **Faro:** [AGPL-3.0](LICENSE). Quem usar, mudar ou oferecer o sistema como serviço pela internet precisa publicar o código, também como AGPL-3.0.
 - **Código original do Garimpo:** continua sob a [licença MIT](LICENSE-MIT), com o aviso de copyright do Matheus. Quem quiser só a versão MIT pode usar o [repositório original](https://github.com/matheusmongarde/garimpo).
 - **Uso comercial sem as regras da AGPL** (por exemplo, código fechado): é possível com outra licença, combinada caso a caso. Fale comigo pelo [GitHub](https://github.com/joaovitormarquesdev).
 
@@ -248,16 +248,7 @@ Código de terceiros: o pós-venda reaproveita partes do [painel-crm-sites](http
 
 ### Agradecimentos
 
-O Garimpo não aceita PR: cada ideia é testada e reescrita aqui, para não quebrar o contexto das atualizações. Mas quem achou o problema ou deu a ideia leva o nome aqui:
-
-- [@Casmei](https://github.com/Casmei): pediu a IA por chave de API e a transcrição de áudio ([issues #1](https://github.com/matheusmongarde/garimpo/issues/1) e [#2](https://github.com/matheusmongarde/garimpo/issues/2)), que viraram a v0.2.
-- [@vallades](https://github.com/vallades): busca que não perde tudo no timeout, link do site clicável, redes sociais fora do "só sem site" e o erro de hidratação causado por extensões ([PRs #4](https://github.com/matheusmongarde/garimpo/pull/4), [#5](https://github.com/matheusmongarde/garimpo/pull/5) e [#6](https://github.com/matheusmongarde/garimpo/pull/6)).
-- [@ramosxzz](https://github.com/ramosxzz): busca no Maps mais rápida e sem perder resultado no timeout ([PR #8](https://github.com/matheusmongarde/garimpo/pull/8)).
-- [@joaovitormarquesdev](https://github.com/joaovitormarquesdev): o diagnóstico completo do "só sem site" vazio e do timeout ([issue #10](https://github.com/matheusmongarde/garimpo/issues/10) e [PR #11](https://github.com/matheusmongarde/garimpo/pull/11)).
-- [@codelemos](https://github.com/codelemos): o painel sem JavaScript quando aberto por `127.0.0.1` ([issue #7](https://github.com/matheusmongarde/garimpo/issues/7)).
+- [Matheus Mongarde](https://github.com/matheusmongarde), pelo Garimpo, de onde o Faro nasceu.
+- Quem contribuiu com o Garimpo antes do fork: [@Casmei](https://github.com/Casmei), [@vallades](https://github.com/vallades), [@ramosxzz](https://github.com/ramosxzz) e [@codelemos](https://github.com/codelemos).
 
 E obrigado a cada pessoa que deu uma estrela. ⭐
-
-### Comunidade
-
-Entre na [comunidade do X no WhatsApp](https://chat.whatsapp.com/GBKvnYBUEaaBqsJtzibh4r?s=cl&p=i&iam=2) para trocar ideias, tirar dúvidas e receber as novidades primeiro. E não esquece de seguir o [@mongarde_](https://x.com/mongarde_).

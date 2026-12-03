@@ -12,7 +12,7 @@ const raiz = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace
 process.chdir(raiz);
 try { process.loadEnvFile(); } catch { /* sem .env */ }
 
-const url = process.env.DATABASE_URL?.trim() || "file:./dados/garimpo.db";
+const url = process.env.DATABASE_URL?.trim() || "file:./dados/faro.db";
 const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
 const email = (await rl.question("E-mail da conta: ")).trim().toLowerCase();
 const senha = await rl.question("Senha nova (8+ caracteres): ");

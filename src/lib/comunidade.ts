@@ -3,16 +3,16 @@ import "server-only";
 import { execSync } from "node:child_process";
 
 /**
- * Comunidade do Garimpo no GitHub (só leitura, API pública): estrelas, quem deu as últimas
+ * Comunidade do Faro no GitHub (só leitura, API pública): estrelas, quem deu as últimas
  * e se saiu atualização no repositório desde a versão que está rodando aqui.
  */
 
-export const REPO = (process.env.GARIMPO_REPO || "matheusmongarde/garimpo").replace(/^https:\/\/github\.com\//, "").replace(/\.git$/, "");
+export const REPO = (process.env.FARO_REPO || "joaovitormarquesdev/faro").replace(/^https:\/\/github\.com\//, "").replace(/\.git$/, "");
 const API = "https://api.github.com";
 // A lista de quem deu estrela agora pede login no GitHub: com GITHUB_TOKEN (só leitura pública) ela aparece.
 const CABECALHOS: Record<string, string> = {
   accept: "application/vnd.github+json",
-  "user-agent": "garimpo-painel",
+  "user-agent": "faro-painel",
   "x-github-api-version": "2022-11-28",
   ...(process.env.GITHUB_TOKEN ? { authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {}),
 };

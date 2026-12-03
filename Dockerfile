@@ -10,7 +10,7 @@ COPY prisma.config.ts ./
 COPY scripts ./scripts
 RUN npm ci
 COPY . .
-ARG DATABASE_URL=file:./dados/garimpo.db
+ARG DATABASE_URL=file:./dados/faro.db
 ENV DATABASE_URL=$DATABASE_URL
 RUN npm run build
 

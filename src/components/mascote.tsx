@@ -7,13 +7,13 @@ import { useEffect, useRef } from "react";
 import definicao from "../../marca/mascote.json";
 
 /**
- * O mascote do Garimpo: uma bateia de ouro com olhos, feita com o Open Bot
+ * O mascote do Faro: uma raposa dourada (faro de quem acha cliente), feita com o Open Bot
  * Avatar (github.com/DominikScholz/open-bot-avatar). Pisca, olha para o
  * mouse e muda de humor conforme o que o sistema está fazendo.
  */
 
 const validada = validateAvatar(definicao);
-const BATEIA = (validada.ok ? validada.value : definicao) as AvatarDefinition;
+const RAPOSA = (validada.ok ? validada.value : definicao) as AvatarDefinition;
 export const OURO = "#e9b43c";
 
 export type EstadoMascote = "idle" | "thinking" | "working" | "waiting" | "blocked" | "done";
@@ -39,7 +39,7 @@ export function Mascote({
 
   useEffect(() => {
     if (!host.current) return;
-    avatar.current = mountAvatar(host.current, { definition: BATEIA, color: OURO, eyeColor: "#151515", followPointer: seguir, state: estado, mood: humor, depth: 7, label: "" });
+    avatar.current = mountAvatar(host.current, { definition: RAPOSA, color: OURO, eyeColor: "#151515", followPointer: seguir, state: estado, mood: humor, depth: 7, label: "" });
     return () => {
       avatar.current?.destroy();
       avatar.current = null;

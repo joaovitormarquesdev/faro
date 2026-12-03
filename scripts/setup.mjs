@@ -36,7 +36,7 @@ function escreverEnv(arquivo, valores, cabecalho = "") {
   writeFileSync(arquivo, `${cabecalho}${linhas.join("\n")}\n`);
 }
 
-console.log("\n  Garimpo · instalação\n");
+console.log("\n  Faro · instalação\n");
 
 const atual = lerEnv(".env");
 
@@ -45,7 +45,7 @@ console.log("  Banco de dados:");
 console.log("   1) Local, num arquivo (SQLite). Zero configuração. Bom para o seu computador ou uma VPS.");
 console.log("   2) Postgres / Supabase. Obrigatório na Vercel.\n");
 const opcao = await perguntar("  Escolha", atual.DATABASE_URL?.startsWith("postgres") ? "2" : "1");
-let DATABASE_URL = "file:./dados/garimpo.db";
+let DATABASE_URL = "file:./dados/faro.db";
 if (opcao === "2") {
   console.log("\n  Supabase: Project Settings → Database → Connection string → URI (use a porta 5432, 'session pooler' ou direta).");
   DATABASE_URL = await perguntar("  DATABASE_URL", atual.DATABASE_URL?.startsWith("postgres") ? atual.DATABASE_URL : "");

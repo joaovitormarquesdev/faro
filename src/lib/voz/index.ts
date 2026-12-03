@@ -164,7 +164,7 @@ export async function clonarVoz(nome: string, amostras: { dados: Buffer; mime: s
   const f = new FormData();
   f.append("name", nome.slice(0, 60) || "Minha voz");
   f.append("remove_background_noise", "true");
-  f.append("description", "Clonada pelo Garimpo");
+  f.append("description", "Clonada pelo Faro");
   amostras.forEach((a, i) => {
     const tipo = mimeBase(a.mime);
     f.append("files", new Blob([new Uint8Array(a.dados)], { type: tipo }), `amostra-${i + 1}.${tipo.includes("ogg") ? "ogg" : tipo.includes("webm") ? "webm" : tipo.includes("mp4") ? "m4a" : tipo.includes("wav") ? "wav" : "mp3"}`);
@@ -194,7 +194,7 @@ export async function testarVoz(g: "transcricao" | "voz", p: string): Promise<{ 
   if (!v) return { ok: false, mensagem: "Salve a chave antes de testar." };
   try {
     if (g === "voz") {
-      const f = await falarCom(p, v, "Oi! Aqui é o teste de voz do Garimpo.");
+      const f = await falarCom(p, v, "Oi! Aqui é o teste de voz do Faro.");
       let vozes = "";
       if (p === "elevenlabs") {
         const r = await fetch("https://api.elevenlabs.io/v2/voices?page_size=8", { headers: { "xi-api-key": t(v.chave) }, signal: AbortSignal.timeout(10_000) }).catch(() => null);

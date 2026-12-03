@@ -242,7 +242,7 @@ async function buscarOsm(termo: string, cidade: string, limite: number, excluir:
   const nom = boxPerto ? null : await fetch(
     `https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=br&limit=1&q=${encodeURIComponent(cidade)}`,
     {
-      headers: { "user-agent": "Garimpo/0.2 (https://github.com/matheusmongarde/garimpo)", "accept-language": "pt-BR" },
+      headers: { "user-agent": "Faro/0.3 (https://github.com/joaovitormarquesdev/faro)", "accept-language": "pt-BR" },
       signal: AbortSignal.timeout(15_000),
       cache: "no-store",
     },
@@ -267,7 +267,7 @@ async function buscarOsm(termo: string, cidade: string, limite: number, excluir:
 
   const r = await fetch(endpoint, {
     method: "POST",
-    headers: { "content-type": "application/x-www-form-urlencoded; charset=UTF-8", "user-agent": "Garimpo/0.2" },
+    headers: { "content-type": "application/x-www-form-urlencoded; charset=UTF-8", "user-agent": "Faro/0.2" },
     body: `data=${encodeURIComponent(query)}`,
     signal: AbortSignal.timeout(30_000),
     cache: "no-store",

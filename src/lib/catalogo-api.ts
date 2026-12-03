@@ -26,7 +26,7 @@ export const ROTAS: RotaApi[] = [
   { area: "clientes", metodo: "POST", caminho: "/api/v1/clientes/{id}/notas", faz: "Anota algo na ficha do cliente.", corpo: { texto: "Pediu para trocar o horário no site." } },
   // Rastro
   { area: "rastro", metodo: "POST", caminho: "/api/v1/rastro", faz: "Busca em todas as fontes ligadas ao mesmo tempo (Rastro, Google Places, Serper, OpenStreetMap) e junta os repetidos. fontes=[...] limita a algumas. Com tipo: vários lugares; com nome: um negócio. adicionar=true já põe na esteira (sem duplicar). semSite=true traz só quem não tem site próprio. Tudo o que vier fica guardado em Oportunidades. Demora de 2 s (só APIs) a 3 min (Rastro).", corpo: { tipo: "barbearia", cidade: "Campinas", limite: 5, semSite: true, adicionar: true } },
-  { area: "rastro", metodo: "POST", caminho: "/api/v1/rastro", faz: "Garimpar ao redor: com perto={lat,lng,raioKm} (1 a 100 km) busca o tipo em volta do ponto, em todas as fontes, e só devolve quem cai dentro do raio (limite até 40). cidade fica opcional; origem dá nome ao ponto na busca guardada. Rode uma vez por nicho para cobrir vários.", corpo: { tipo: "pet shop", perto: { lat: -22.8936, lng: -47.0525, raioKm: 10 }, origem: "Clínica Vida", limite: 20 } },
+  { area: "rastro", metodo: "POST", caminho: "/api/v1/rastro", faz: "Farejar ao redor: com perto={lat,lng,raioKm} (1 a 100 km) busca o tipo em volta do ponto, em todas as fontes, e só devolve quem cai dentro do raio (limite até 40). cidade fica opcional; origem dá nome ao ponto na busca guardada. Rode uma vez por nicho para cobrir vários.", corpo: { tipo: "pet shop", perto: { lat: -22.8936, lng: -47.0525, raioKm: 10 }, origem: "Clínica Vida", limite: 20 } },
   { area: "rastro", metodo: "GET", caminho: "/api/v1/oportunidades", faz: "Memória de Oportunidades: todo lugar que alguma busca já trouxe (com fontes, quantas vezes apareceu e etapa na esteira) e o histórico de buscas. Filtros: ?cidade=…&busca={id}." },
   { area: "rastro", metodo: "DELETE", caminho: "/api/v1/oportunidades/buscas/{id}", faz: "Apaga uma busca da memória. Lugares achados só por ela vão junto; os que estão na esteira ficam." },
   // Modelos e prévias
@@ -89,7 +89,7 @@ export const ROTAS: RotaApi[] = [
   { area: "conexoes", metodo: "PUT", caminho: "/api/v1/conexoes/{grupo}/{provedor}", faz: "Salva as chaves de um provedor e liga. grupo: checkout|whatsapp|rastro|email|ia|transcricao|voz.", corpo: { valores: { accessToken: "APP_USR-…" }, ativar: true } },
   { area: "conexoes", metodo: "POST", caminho: "/api/v1/conexoes/{grupo}/{provedor}/testar", faz: "Testa as chaves salvas." },
   { area: "sistema", metodo: "GET", caminho: "/api/v1/sistema", faz: "Nome, endereço público e números da semana." },
-  { area: "sistema", metodo: "PUT", caminho: "/api/v1/sistema", faz: "Muda nome do sistema, endereço público e validade das prévias.", corpo: { nomeSistema: "Garimpo", appUrl: "https://…", validadePreviaDias: 30 } },
+  { area: "sistema", metodo: "PUT", caminho: "/api/v1/sistema", faz: "Muda nome do sistema, endereço público e validade das prévias.", corpo: { nomeSistema: "Faro", appUrl: "https://…", validadePreviaDias: 30 } },
   { area: "sistema", metodo: "POST", caminho: "/api/v1/sistema/senha", faz: "Troca a senha de um usuário do painel (exige a senha atual).", corpo: { email: "voce@email.com", senhaAtual: "…", novaSenha: "…" } },
 ];
 

@@ -31,7 +31,7 @@ export async function testarIntegracao(g: GrupoId, p: string, emailDoUsuario: st
     }
     if (g === "checkout" && p === "asaas") {
       const base = v.sandbox === true ? "https://api-sandbox.asaas.com/v3" : "https://api.asaas.com/v3";
-      const r = await pedir(`${base}/finance/balance`, { access_token: String(v.apiKey), "user-agent": "garimpo" });
+      const r = await pedir(`${base}/finance/balance`, { access_token: String(v.apiKey), "user-agent": "faro" });
       return r.ok ? { ok: true, mensagem: "Chave do Asaas válida." } : { ok: false, mensagem: `O Asaas recusou a chave (${r.status}).` };
     }
     if (g === "checkout" && p === "pix_manual") {
@@ -45,7 +45,7 @@ export async function testarIntegracao(g: GrupoId, p: string, emailDoUsuario: st
     }
     if (g === "rastro") return testarProvedorRastro(p, v);
     if (g === "email") {
-      await enviarEmail(emailDoUsuario, "Teste do Garimpo", "<p>Se você recebeu isto, o e-mail está funcionando.</p>");
+      await enviarEmail(emailDoUsuario, "Teste do Faro", "<p>Se você recebeu isto, o e-mail está funcionando.</p>");
       return { ok: true, mensagem: `E-mail de teste enviado para ${emailDoUsuario}.` };
     }
   } catch (e) {

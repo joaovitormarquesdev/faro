@@ -1,7 +1,7 @@
 import { Map as MapaIc, MapPin, Radar, Search, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 
-/** Cada jeito de achar negócios, com o ícone dele (o mesmo em todo o Garimpo). */
+/** Cada jeito de achar negócios, com o ícone dele (o mesmo em todo o Faro). */
 export const FONTES: Record<string, { nome: string; Ic: LucideIcon; cor: string; como: string }> = {
   rastro: { nome: "Rastro", Ic: Radar, cor: "#22c55e", como: "Navegador de verdade no Google Maps" },
   google_places: { nome: "Google Places", Ic: MapPin, cor: "#3b82f6", como: "API oficial do Google" },

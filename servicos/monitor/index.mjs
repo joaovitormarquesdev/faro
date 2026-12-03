@@ -1,7 +1,7 @@
 /**
- * Monitor do Garimpo: a cada MONITOR_MINUTOS (padrão 5) pede ao sistema para testar
+ * Monitor do Faro: a cada MONITOR_MINUTOS (padrão 5) pede ao sistema para testar
  * todos os sites dos clientes (POST /api/v1/sites/checar com o MONITOR_TOKEN).
- * Quem testa é o próprio Garimpo; este processo só marca a hora. Sem dependências.
+ * Quem testa é o próprio Faro; este processo só marca a hora. Sem dependências.
  *
  * Na Vercel não precisa deste serviço: um Vercel Cron chamando a mesma rota faz o mesmo.
  */

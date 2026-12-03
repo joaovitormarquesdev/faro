@@ -2,7 +2,7 @@
 /**
  * Gráfico de linha do tempo de resposta. Portado do GraficoLinha do kit de gráficos do
  * painel-crm-sites (src/components/graficos/kit.tsx, MIT): SVG próprio, dica com toque,
- * tabela oculta para leitor de tela. Sem a animação GSAP (o Garimpo não tem essa dependência).
+ * tabela oculta para leitor de tela. Sem a animação GSAP (o Faro não tem essa dependência).
  */
 import { useId, useState } from "react";
 

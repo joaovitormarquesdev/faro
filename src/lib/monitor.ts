@@ -13,13 +13,13 @@ import { db } from "@/lib/db";
  *
  * A mais: nunca abre endereço da rede interna (loopback, privada, link-local), nem
  * depois de um redirecionamento. Sem isso, cadastrar "http://127.0.0.1:3000" faria o
- * servidor do Garimpo abrir a si mesmo ou a rede onde está (SSRF; achado R7 da revisão).
+ * servidor do Faro abrir a si mesmo ou a rede onde está (SSRF; achado R7 da revisão).
  */
 
 export const TIMEOUT_MS = 10_000;
 const MAX_REDIRECIONAMENTOS = 5;
 const ESPERA_SEGUNDA_TENTATIVA_MS = 2000;
-const AGENTE = "GarimpoMonitor/1.0 (+checagem de disponibilidade)";
+const AGENTE = "FaroMonitor/1.0 (+checagem de disponibilidade)";
 
 export type ResultadoChecagem = { ok: boolean; http: number | null; ms: number | null; erro: string | null };
 

@@ -10,7 +10,7 @@ import { PrismaClient } from "@/generated/prisma/client";
  * file:... → SQLite local; postgresql://... → Postgres (Supabase, Neon, VPS).
  */
 function criar() {
-  const url = process.env.DATABASE_URL?.trim() || "file:./dados/garimpo.db";
+  const url = process.env.DATABASE_URL?.trim() || "file:./dados/faro.db";
   if (url.startsWith("file:")) {
     return new PrismaClient({ adapter: new PrismaBetterSqlite3({ url }) });
   }

@@ -136,14 +136,14 @@ type Props = {
   dossieExtra?: (lugar: LugarBusca) => React.ReactNode;
   /** Quanto "não ter site" pesa na chance (depende do que o dono vende). */
   pesoSite?: "forte" | "medio" | "neutro";
-  /** Alvo do "Garimpar ao redor": o círculo do raio que vai ser varrido. */
+  /** Alvo do "Farejar ao redor": o círculo do raio que vai ser varrido. */
   mira?: { centro: [number, number]; raioKm: number } | null;
 };
 
-const SRC_MIRA = "garimpo-mira";
-const LYR_MIRA_FILL = "garimpo-mira-fill";
-const LYR_MIRA_LINHA = "garimpo-mira-linha";
-const LYR_MIRA_CENTRO = "garimpo-mira-centro";
+const SRC_MIRA = "faro-mira";
+const LYR_MIRA_FILL = "faro-mira-fill";
+const LYR_MIRA_LINHA = "faro-mira-linha";
+const LYR_MIRA_CENTRO = "faro-mira-centro";
 const COR_MIRA = "#f97316";
 
 const ROTULO_STATUS: Record<StatusTerritorial, { label: string; cor: string; bg: string }> = {
@@ -220,24 +220,24 @@ function circulo(centro: [number, number], raioM: number): GeoJSON.Polygon {
 
 export type AreaBusca = { id: string; rotulo: string; centro: [number, number]; raioM: number };
 
-const SRC_PONTOS = "garimpo-pontos";
-const SRC_HEAT_OPORT = "garimpo-heat-oport";
-const SRC_HEAT_ABORD = "garimpo-heat-abord";
-const SRC_AREAS = "garimpo-areas";
-const SRC_AREAS_ROT = "garimpo-areas-rot";
-const LYR_HEAT_OPORT = "garimpo-heat-oport-lyr";
-const LYR_HEAT_ABORD = "garimpo-heat-abord-lyr";
-const LYR_AREA_FILL = "garimpo-area-fill";
-const LYR_AREA_LINHA = "garimpo-area-linha";
-const LYR_AREA_ROT = "garimpo-area-rot";
-const LYR_GRUPO_HALO = "garimpo-grupo-halo";
-const LYR_GRUPO = "garimpo-grupo";
-const LYR_GRUPO_NUM = "garimpo-grupo-num";
-const LYR_PT_HALO = "garimpo-pt-halo";
-const LYR_PT = "garimpo-pt";
-const LYR_PT_ICONE = "garimpo-pt-icone";
-const LYR_PT_DEST = "garimpo-pt-dest";
-const LYR_PT_SEL = "garimpo-pt-sel";
+const SRC_PONTOS = "faro-pontos";
+const SRC_HEAT_OPORT = "faro-heat-oport";
+const SRC_HEAT_ABORD = "faro-heat-abord";
+const SRC_AREAS = "faro-areas";
+const SRC_AREAS_ROT = "faro-areas-rot";
+const LYR_HEAT_OPORT = "faro-heat-oport-lyr";
+const LYR_HEAT_ABORD = "faro-heat-abord-lyr";
+const LYR_AREA_FILL = "faro-area-fill";
+const LYR_AREA_LINHA = "faro-area-linha";
+const LYR_AREA_ROT = "faro-area-rot";
+const LYR_GRUPO_HALO = "faro-grupo-halo";
+const LYR_GRUPO = "faro-grupo";
+const LYR_GRUPO_NUM = "faro-grupo-num";
+const LYR_PT_HALO = "faro-pt-halo";
+const LYR_PT = "faro-pt";
+const LYR_PT_ICONE = "faro-pt-icone";
+const LYR_PT_DEST = "faro-pt-dest";
+const LYR_PT_SEL = "faro-pt-sel";
 
 type DadosMapa = {
   pontos: GeoJSON.FeatureCollection;
@@ -297,7 +297,7 @@ function aplicarCamadas(map: maplibregl.Map, d: DadosMapa, o: OpcoesMapa) {
     map.setPaintProperty(LYR_AREA_ROT, "text-halo-color", escuro ? "#0b0d10" : "#ffffff");
   }
 
-  // 1b. Mira do "Garimpar ao redor": o raio que vai ser varrido
+  // 1b. Mira do "Farejar ao redor": o raio que vai ser varrido
   fonte(map, SRC_MIRA, d.mira);
   const temMira = d.mira.features.length > 0;
   camada(map, { id: LYR_MIRA_FILL, type: "fill", source: SRC_MIRA, filter: ["==", ["geometry-type"], "Polygon"], paint: { "fill-color": COR_MIRA, "fill-opacity": 0.07 } }, temMira);
@@ -628,7 +628,7 @@ export function MapaRastro({
 
       mapRef.current = map;
       // Só em desenvolvimento: deixa os testes automáticos lerem o estado do mapa.
-      if (process.env.NODE_ENV !== "production") (window as unknown as { __mapaGarimpo?: unknown }).__mapaGarimpo = map;
+      if (process.env.NODE_ENV !== "production") (window as unknown as { __mapaFaro?: unknown }).__mapaFaro = map;
     })();
 
     return () => {

@@ -1,5 +1,5 @@
 /**
- * Rastro — buscador do Google Maps do Garimpo (127.0.0.1 por padrão; RASTRO_HOST=0.0.0.0 no Docker).
+ * Rastro — buscador do Google Maps do Faro (127.0.0.1 por padrão; RASTRO_HOST=0.0.0.0 no Docker).
  * Usa um coletor próprio (collector.ts, URL direta do Maps) com o parser e os seletores em src/maps/. Perfil do Chromium em .local/rastro-profile.
  * Uma busca por vez, pausa aleatória de 5–15 s entre buscas, máximo de 20 buscas/hora.
  */

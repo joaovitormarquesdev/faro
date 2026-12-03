@@ -1,8 +1,8 @@
 {
-  "name": "garimpo-voz",
+  "name": "faro-voz",
   "version": "0.1.0",
   "private": true,
-  "description": "Voz grátis do Garimpo: fala em português no seu computador (Piper), sem chave e sem token",
+  "description": "Voz grátis do Faro: fala em português no seu computador (Piper), sem chave e sem token",
   "type": "module",
   "scripts": {
     "start": "tsx src/index.ts",

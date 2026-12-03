@@ -4,7 +4,7 @@ import { Check, Crosshair, Loader2, Plus, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useMemo, useRef, useState } from "react";
 
-import { garimparAoRedor } from "@/acoes/operacao";
+import { farejarAoRedor } from "@/acoes/operacao";
 import { IconeNegocio } from "@/components/icone-negocio";
 import { tipoDoNegocio } from "@/lib/icones-negocio";
 
@@ -56,10 +56,10 @@ type Passo = { termo: string; estado: "esperando" | "rodando" | "ok" | "erro"; e
 const normal = (s: string) => s.trim().toLowerCase();
 
 /**
- * Garimpar ao redor: um negócio do mapa vira o alvo e o Rastro varre o raio em volta dele,
+ * Farejar ao redor: um negócio do mapa vira o alvo e o Rastro varre o raio em volta dele,
  * no mesmo nicho, em outros nichos ou numa mistura sua. Um nicho por vez, com o andamento na tela.
  */
-export function MiraGarimpo({
+export function MiraFaro({
   alvo,
   raioKm,
   aoMudarRaio,
@@ -74,14 +74,14 @@ export function MiraGarimpo({
   aoMudarRaio: (km: number) => void;
   aoFechar: () => void;
   aoVerBusca: (buscaId: string) => void;
-  /** Categorias dos lugares já garimpados: viram as primeiras sugestões. */
+  /** Categorias dos lugares já farejados: viram as primeiras sugestões. */
   categoriasConhecidas: (string | null)[];
 }) {
   const router = useRouter();
   const tipoAlvo = alvo ? tipoDoNegocio(alvo.categoria, alvo.nome) : null;
   const termoAlvo = alvo ? normal(alvo.categoria || (tipoAlvo && TERMO_DO_TIPO[tipoAlvo.id]) || "") : "";
 
-  // Sugestões: primeiro os tipos que você mais garimpa, depois o resto do catálogo.
+  // Sugestões: primeiro os tipos que você mais fareja, depois o resto do catálogo.
   const sugestoes = useMemo(() => {
     const conta = new Map<string, number>();
     for (const c of categoriasConhecidas) {
@@ -127,7 +127,7 @@ export function MiraGarimpo({
     if (qual === "mistura") setNichos([...(termoAlvo ? [termoAlvo] : []), ...sugestoes.slice(0, 3)]);
   };
 
-  async function garimpar() {
+  async function farejar() {
     if (!alvo || !nichos.length || rodando) return;
     parar.current = false;
     setRodando(true);
@@ -137,9 +137,9 @@ export function MiraGarimpo({
     for (let i = 0; i < lista.length; i++) {
       if (parar.current) break;
       setPassos((p) => p.map((x, j) => (j === i ? { ...x, estado: "rodando" } : x)));
-      let r: Awaited<ReturnType<typeof garimparAoRedor>>;
+      let r: Awaited<ReturnType<typeof farejarAoRedor>>;
       try {
-        r = await garimparAoRedor({ termo: lista[i].termo, lat: alvo.lat, lng: alvo.lng, raioKm, limite: quantos, semSite, cidade: alvo.cidade ?? "", origem: alvo.nome });
+        r = await farejarAoRedor({ termo: lista[i].termo, lat: alvo.lat, lng: alvo.lng, raioKm, limite: quantos, semSite, cidade: alvo.cidade ?? "", origem: alvo.nome });
       } catch (e) {
         r = { ok: false, mensagem: e instanceof Error && !e.message.includes("NEXT_REDIRECT") ? e.message : "Sua sessão pode ter expirado: recarregue a página." };
       }
@@ -168,14 +168,14 @@ export function MiraGarimpo({
     }`;
 
   return (
-    <section aria-label="Garimpar ao redor" className="caixa entra overflow-hidden">
+    <section aria-label="Farejar ao redor" className="caixa entra overflow-hidden">
       <header className="flex items-center justify-between gap-3 border-b border-linha px-4 py-3 sm:px-5">
         <div className="flex min-w-0 items-center gap-3">
           <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[10px] text-white" style={{ background: "#f97316" }}>
             <Crosshair className="h-4 w-4" />
           </span>
           <div className="min-w-0">
-            <h2 className="text-[16px]">Garimpar ao redor</h2>
+            <h2 className="text-[16px]">Farejar ao redor</h2>
             {alvo ? (
               <p className="flex min-w-0 items-center gap-1.5 truncate text-[13px] text-tinta-3">
                 Alvo: <IconeNegocio categoria={alvo.categoria} nome={alvo.nome} tamanho={18} /> <b className="truncate font-semibold text-tinta">{alvo.nome}</b>
@@ -303,8 +303,8 @@ export function MiraGarimpo({
               Parar depois deste nicho
             </button>
           ) : (
-            <button type="button" className="btn btn-acao w-full" onClick={garimpar} disabled={!alvo || !nichos.length}>
-              <Crosshair className="h-4 w-4" /> Garimpar
+            <button type="button" className="btn btn-acao w-full" onClick={farejar} disabled={!alvo || !nichos.length}>
+              <Crosshair className="h-4 w-4" /> Farejar
             </button>
           )}
           {passos.length > 0 && (

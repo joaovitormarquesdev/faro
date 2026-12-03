@@ -3,7 +3,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "Garimpo", template: "%s · Garimpo" },
+  title: { default: "Faro", template: "%s · Faro" },
   description: "Prospecção do começo ao fim: acha o negócio, gera a prévia, conversa e cobra.",
   robots: { index: false, follow: false },
 };
@@ -22,7 +22,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Tema e menu recolhido aplicados antes da primeira pintura (sem piscar). */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var t=localStorage.getItem("garimpo:tema");if(t)document.documentElement.dataset.tema=t;var m=localStorage.getItem("garimpo:menu");if(m)document.documentElement.dataset.menu=m}catch(e){}`,
+            __html: `try{var t=localStorage.getItem("faro:tema");if(t)document.documentElement.dataset.tema=t;var m=localStorage.getItem("faro:menu");if(m)document.documentElement.dataset.menu=m}catch(e){}`,
           }}
         />
       </head>

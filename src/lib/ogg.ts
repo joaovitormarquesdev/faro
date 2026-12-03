@@ -78,7 +78,7 @@ export function cabecalhoOpus(canais: number, preSkip: number, taxaOriginal = 48
 export function montarOgg(pacotes: Uint8Array[], opts: { canais?: number; preSkip?: number; cabecalho?: Uint8Array } = {}): Uint8Array {
   const serie = Math.floor(Math.random() * 0xffffffff) >>> 0;
   const cab = opts.cabecalho ?? cabecalhoOpus(opts.canais ?? 1, opts.preSkip ?? 312);
-  const vendor = texto("garimpo");
+  const vendor = texto("faro");
   const tags = new Uint8Array(8 + 4 + vendor.length + 4);
   tags.set(texto("OpusTags"), 0);
   new DataView(tags.buffer).setUint32(8, vendor.length, true);

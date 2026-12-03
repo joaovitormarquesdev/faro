@@ -1,12 +1,12 @@
 /**
- * Voz grátis do Garimpo — serviço local (127.0.0.1:4330 por padrão).
+ * Voz grátis do Faro — serviço local (127.0.0.1:4330 por padrão).
  *
  * Fala em português no próprio computador, sem chave de API e sem gastar
  * token: vozes Piper (pt-BR, licença aberta) rodando com o sherpa-onnx.
  * A saída já sai em Ogg/Opus, o formato da nota de voz do WhatsApp.
  *
  * Cada voz é baixada na primeira vez que é usada (~37 MB) e fica em .vozes/.
- * O Garimpo fala com ele por HTTP com o cabeçalho x-voz-token (= VOZ_TOKEN).
+ * O Faro fala com ele por HTTP com o cabeçalho x-voz-token (= VOZ_TOKEN).
  */
 import http from "node:http";
 import path from "node:path";

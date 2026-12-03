@@ -59,7 +59,7 @@ export default async function Conta() {
       <div className="flex flex-col gap-3">
         <Expansivel icone="alvo" titulo="O que você vende" resumo={oferta.descricao ? `${tipoOferta.nome} · ${oferta.descricao.slice(0, 70)}` : tipoOferta.nome}>
           <Form acao={salvarOQueVende} fecharAoSalvar className="flex flex-col gap-4">
-            <p className="text-[14px] text-tinta-3">O Garimpo serve para vender qualquer coisa para negócios locais. Isso muda o que conta como lead quente no mapa e o que a IA fala nas conversas.</p>
+            <p className="text-[14px] text-tinta-3">O Faro serve para vender qualquer coisa para negócios locais. Isso muda o que conta como lead quente no mapa e o que a IA fala nas conversas.</p>
             <fieldset className="grid gap-2 sm:grid-cols-2">
               <legend className="mb-2 text-[13px] font-medium">Ramo</legend>
               {TIPOS_OFERTA.map((x) => (
@@ -89,7 +89,7 @@ export default async function Conta() {
               <input name="nomeSistema" defaultValue={geral.nomeSistema} className="campo" />
             </Campo>
             <Campo rotulo="Endereço público" dica="Onde o sistema está no ar. Vai nos links de prévia, pagamento e webhooks.">
-              <input name="appUrl" defaultValue={geral.appUrl} className="campo num text-[14px]" placeholder="https://garimpo.seudominio.com" />
+              <input name="appUrl" defaultValue={geral.appUrl} className="campo num text-[14px]" placeholder="https://faro.seudominio.com" />
             </Campo>
             <Campo rotulo="Prévia fica no ar por (dias)">
               <input name="validade" type="number" min={1} max={365} defaultValue={geral.validadePreviaDias} className="campo num w-32" />

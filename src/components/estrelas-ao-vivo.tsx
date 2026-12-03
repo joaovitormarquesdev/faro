@@ -62,8 +62,8 @@ export function EstrelasAoVivo({ inicial, atualizacaoInicial }: { inicial: Estre
 
   useEffect(() => {
     try {
-      localStorage.setItem("garimpo:novidade-vista", NOVIDADE_ATUAL);
-      window.dispatchEvent(new Event("garimpo:novidade"));
+      localStorage.setItem("faro:novidade-vista", NOVIDADE_ATUAL);
+      window.dispatchEvent(new Event("faro:novidade"));
     } catch {
       /* sem armazenamento */
     }
@@ -108,7 +108,7 @@ export function EstrelasAoVivo({ inicial, atualizacaoInicial }: { inicial: Estre
           ao vivo · atualiza a cada 30 s {lendo && <RefreshCw className="h-3 w-3 animate-spin text-tinta-3" />}
         </p>
         <h2 className="mx-auto mt-5 max-w-[22ch] text-[30px] leading-[1.05] sm:text-[42px]">Obrigado a cada pessoa que deu uma estrela.</h2>
-        <p className="mx-auto mt-3 max-w-[54ch] text-[15px] text-tinta-3">O Garimpo é aberto e grátis. Cada estrela faz mais gente achar o projeto e é o que mantém ele andando.</p>
+        <p className="mx-auto mt-3 max-w-[54ch] text-[15px] text-tinta-3">O Faro é aberto e grátis. Cada estrela faz mais gente achar o projeto e é o que mantém ele andando.</p>
         {dados ? (
           <>
             <p className="num mt-8 flex items-center justify-center gap-3 text-[64px] font-semibold leading-none tracking-[-0.04em] sm:text-[88px]" aria-live="polite" aria-label={`${dados.total} estrelas`}>
@@ -127,36 +127,6 @@ export function EstrelasAoVivo({ inicial, atualizacaoInicial }: { inicial: Estre
           <p className="mt-8 text-[14px] text-tinta-3">Não consegui falar com o GitHub agora. Tento de novo em 30 s.</p>
         )}
       </section>
-
-      {/* Cafezinho */}
-      <a
-        href="https://deidegraca.com.br"
-        target="_blank"
-        rel="noreferrer"
-        className="cafe-cartao caixa group flex flex-col items-center gap-5 overflow-hidden p-6 text-center transition-transform hover:-translate-y-0.5 sm:flex-row sm:p-7 sm:text-left"
-      >
-        <span className="cafe" aria-hidden>
-          <span className="cafe-vapor" />
-          <span className="cafe-vapor" />
-          <span className="cafe-vapor" />
-          <span className="cafe-xicara">
-            <span className="cafe-liquido" />
-          </span>
-          <span className="cafe-asa" />
-          <span className="cafe-pires" />
-        </span>
-        <span className="min-w-0 flex-1">
-          <span className="block text-[20px] font-semibold tracking-[-0.02em]">Se o Garimpo te ajudou, me paga um cafezinho? ☕</span>
-          <span className="mt-1.5 block text-[14px] text-tinta-3">Cada café mantém o projeto aberto, grátis e recebendo novidades. Qualquer valor ajuda.</span>
-        </span>
-        {/* Cor em style: o botão aparece mesmo se o CSS do dev chegar velho no navegador. */}
-        <span
-          className="inline-flex h-11 shrink-0 items-center gap-2 rounded-full px-5 text-[14px] font-semibold shadow-[var(--sombra)] transition-[filter] group-hover:brightness-90"
-          style={{ background: "#6f4e37", color: "#ffffff", display: "inline-flex", alignItems: "center", gap: 8, height: 44, paddingInline: 20, borderRadius: 999 }}
-        >
-          Pagar um café em deidegraca.com.br <ArrowUpRight className="h-4 w-4" />
-        </span>
-      </a>
 
       {/* Quem chegou por último */}
       {dados && dados.recentes.length > 0 && (

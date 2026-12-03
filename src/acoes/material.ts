@@ -228,7 +228,7 @@ export async function salvarSistema(_: Resultado, f: FormData): Promise<Resultad
   await exigirUsuario();
   const appUrl = t(f, "appUrl").replace(/\/+$/, "");
   if (appUrl && !/^https?:\/\/[^\s]+$/.test(appUrl)) return { ok: false, mensagem: "Endereço público inválido (comece com https://)." };
-  await salvarGeral({ nomeSistema: t(f, "nomeSistema") || "Garimpo", appUrl, validadePreviaDias: Math.min(365, Math.max(1, Number(t(f, "validade")) || 30)) });
+  await salvarGeral({ nomeSistema: t(f, "nomeSistema") || "Faro", appUrl, validadePreviaDias: Math.min(365, Math.max(1, Number(t(f, "validade")) || 30)) });
   revalidatePath("/", "layout");
   return { ok: true, mensagem: "Sistema salvo." };
 }

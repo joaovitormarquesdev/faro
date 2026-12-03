@@ -6,7 +6,7 @@ import { ArrowUpRight, Check, MousePointerClick } from "lucide-react";
  * (template de token da conta: permissionGroupKeys = Cloudflare Pages · Edit).
  */
 const PERMISSOES = encodeURIComponent(JSON.stringify([{ key: "page", type: "edit" }]));
-export const LINK_TOKEN_CLOUDFLARE = `https://dash.cloudflare.com/?to=/:account/api-tokens&permissionGroupKeys=${PERMISSOES}&name=${encodeURIComponent("Garimpo - prévias")}`;
+export const LINK_TOKEN_CLOUDFLARE = `https://dash.cloudflare.com/?to=/:account/api-tokens&permissionGroupKeys=${PERMISSOES}&name=${encodeURIComponent("Faro - prévias")}`;
 
 function Seletor({ valor, destaque = false }: { valor: string; destaque?: boolean }) {
   return (
@@ -67,7 +67,7 @@ export function GuiaTokenCloudflare() {
         <div className="space-y-4 p-4">
           <div>
             <p className="text-[11px] font-semibold text-tinta-3">Token name</p>
-            <span className="mt-1 flex h-8 items-center rounded-[6px] border border-linha bg-superficie px-2.5 text-[12px] text-tinta">Garimpo - prévias</span>
+            <span className="mt-1 flex h-8 items-center rounded-[6px] border border-linha bg-superficie px-2.5 text-[12px] text-tinta">Faro - prévias</span>
           </div>
           <div>
             <p className="flex items-center gap-1.5 text-[11px] font-semibold text-tinta-3">

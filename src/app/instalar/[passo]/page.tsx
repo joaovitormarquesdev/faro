@@ -91,7 +91,7 @@ function Pronto({ resumo }: { resumo: Awaited<ReturnType<typeof resumoIntegracoe
   ];
   return (
     <div>
-      <h1 className="text-[28px] font-semibold leading-tight">Pronto para garimpar.</h1>
+      <h1 className="text-[28px] font-semibold leading-tight">Pronto para farejar.</h1>
       <p className="mt-2 text-[14px] text-tinta-3">Banco em uso: {ehSqlite() ? "SQLite local, na pasta dados/." : "Postgres."}</p>
       <ul className="caixa mt-7 divide-y divide-linha">
         {itens.map((i) => {
@@ -112,13 +112,6 @@ function Pronto({ resumo }: { resumo: Awaited<ReturnType<typeof resumoIntegracoe
           );
         })}
       </ul>
-      <Link href="/pedagio" className="caixa caixa-viva hachura mt-6 flex items-center justify-between gap-4 px-5 py-4">
-        <span>
-          <span className="display block text-[16px]">Antes de garimpar, o pedágio</span>
-          <span className="text-[13px] text-tinta-3">Quatro cliques que não custam nada e ajudam quem faz e quem está começando.</span>
-        </span>
-        <span className="text-[13px] font-semibold text-info">Ver →</span>
-      </Link>
       <div className="mt-8 flex flex-wrap gap-3">
         <Link href="/rastro" className="btn btn-acao btn-lg">
           Buscar os primeiros negócios

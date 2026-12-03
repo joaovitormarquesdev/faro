@@ -1,6 +1,6 @@
 {
-  "name": "garimpo",
-  "version": "0.2.0",
+  "name": "faro",
+  "version": "0.4.0",
   "private": true,
   "description": "Sistema de prospecção open source: acha negócios no Google Maps, gera prévia, conversa no WhatsApp e cobra no checkout.",
   "license": "AGPL-3.0-only",

@@ -8,7 +8,7 @@ import { assinar, iguais } from "@/lib/cripto";
 import { instalado } from "@/lib/config";
 import { db } from "@/lib/db";
 
-const COOKIE = "garimpo_sessao";
+const COOKIE = "faro_sessao";
 const DURACAO_S = 60 * 60 * 24 * 30;
 
 /** Cookie: id.versao.expira.assinatura (HMAC com o segredo do sistema). */

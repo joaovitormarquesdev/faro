@@ -31,7 +31,7 @@ function Status({ s }: { s: { monitorar: boolean; statusAtual: string | null } }
 /**
  * Saúde dos sites dos clientes. Mesma disposição de app/(painel)/sites/page.tsx do
  * painel-crm-sites (MIT): números, cidade + "mais lentos", filtros e lista com as
- * últimas checagens; visual do Garimpo.
+ * últimas checagens; visual do Faro.
  */
 export default async function Sites({ searchParams }: { searchParams: Promise<{ ver?: string }> }) {
   if (!(await monitoramentoLigado())) return <MonitoramentoDesligado />;
@@ -75,12 +75,12 @@ export default async function Sites({ searchParams }: { searchParams: Promise<{ 
 
       {!autoAtivo && !pausado && sites.length > 0 && (
         <div className="mb-5">
-          <Aviso>{ultimaAuto ? `O último teste automático foi ${quando(ultimaAuto.criadoEm)}.` : "Ainda não houve teste automático."} Para o Garimpo testar os sites sozinho a cada 5 minutos, rode npm run setup e responda “s” no teste automático (ou chame POST /api/v1/sites/checar num cron). Enquanto isso, use Testar agora.</Aviso>
+          <Aviso>{ultimaAuto ? `O último teste automático foi ${quando(ultimaAuto.criadoEm)}.` : "Ainda não houve teste automático."} Para o Faro testar os sites sozinho a cada 5 minutos, rode npm run setup e responda “s” no teste automático (ou chame POST /api/v1/sites/checar num cron). Enquanto isso, use Testar agora.</Aviso>
         </div>
       )}
 
       {sites.length === 0 ? (
-        <Vazio icone="atividade" titulo="Nenhum site cadastrado" texto="Cadastre o site na ficha de um cliente. O Garimpo mostra aqui se ele está no ar e quando caiu." acao={<Link href="/clientes" className="btn btn-acao">Ir para Clientes</Link>} />
+        <Vazio icone="atividade" titulo="Nenhum site cadastrado" texto="Cadastre o site na ficha de um cliente. O Faro mostra aqui se ele está no ar e quando caiu." acao={<Link href="/clientes" className="btn btn-acao">Ir para Clientes</Link>} />
       ) : (
         <>
           <section className="escalonado mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">

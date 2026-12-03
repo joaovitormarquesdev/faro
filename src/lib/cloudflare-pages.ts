@@ -10,11 +10,11 @@ import { comRastreio, scriptRastreio } from "@/lib/rastreamento";
 /**
  * Prévias no Cloudflare Pages (upload direto, o mesmo caminho do `wrangler pages deploy`):
  * cada prévia é um deploy num branch próprio do projeto, então ganha o endereço
- * <slug>.<projeto>.pages.dev e fica no ar mesmo com o Garimpo desligado.
+ * <slug>.<projeto>.pages.dev e fica no ar mesmo com o Faro desligado.
  */
 
 const API = "https://api.cloudflare.com/client/v4";
-const PROJETO_PADRAO = "garimpo-previas";
+const PROJETO_PADRAO = "faro-previas";
 
 type Cfg = { accountId: string; apiToken: string; projeto: string; automatico: boolean };
 type Resposta<T> = { success: boolean; errors?: { code: number; message: string }[]; result: T };

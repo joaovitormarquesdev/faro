@@ -123,10 +123,10 @@ export type PedidoRaio = { termo: string; lat: number; lng: number; raioKm: numb
 export type ResultadoRaio = { ok: boolean; mensagem?: string; buscaId?: string; encontrados?: number; novos?: number; avisos?: string[] };
 
 /**
- * Garimpa um nicho em volta de um ponto (ex.: "pet shop" a 20 km de um negócio clicado no mapa).
+ * Fareja um nicho em volta de um ponto (ex.: "pet shop" a 20 km de um negócio clicado no mapa).
  * Tudo que vier fica em Oportunidades, como qualquer busca. A tela chama uma vez por nicho para mostrar o andamento.
  */
-export async function garimparAoRedor(p: PedidoRaio): Promise<ResultadoRaio> {
+export async function farejarAoRedor(p: PedidoRaio): Promise<ResultadoRaio> {
   const u = await exigirUsuario();
   const termo = String(p.termo ?? "").trim().slice(0, 100);
   const raioKm = Math.min(100, Math.max(1, Number(p.raioKm) || 10));

@@ -1,5 +1,5 @@
 /**
- * O que o dono vende. O Garimpo não é só para quem vende site: muda o que conta como
+ * O que o dono vende. O Faro não é só para quem vende site: muda o que conta como
  * lead quente (a chance no mapa) e o que a IA fala na conversa.
  */
 

@@ -108,7 +108,7 @@ export function Icone({ nome, className = "h-4 w-4", strokeWidth = 1.8 }: { nome
 export function iconeDaSkill(slug: string, descricao = ""): NomeIcone {
   const t = slug.toLowerCase();
   void descricao;
-  if (/operador|api|garimpo/.test(t)) return "robo";
+  if (/operador|api|faro/.test(t)) return "robo";
   if (/prospec|fria|abordag/.test(t)) return "alvo";
   if (/pesquisa|dossi|lead/.test(t)) return "busca";
   if (/negocia|fechamento|whatsapp/.test(t)) return "aperto";

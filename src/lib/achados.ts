@@ -145,7 +145,7 @@ export async function ligarAchado(l: Lugar, cidade: string, negocioId: string) {
 
 /**
  * O histórico antigo (15 buscas num JSON em Config) vira busca de verdade uma
- * vez só, para ninguém perder o que já garimpou.
+ * vez só, para ninguém perder o que já farejou.
  */
 export async function migrarHistoricoAntigo() {
   const row = await db.config.findUnique({ where: { chave: "rastro:historico" } });

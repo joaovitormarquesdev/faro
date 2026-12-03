@@ -21,7 +21,7 @@ function useRecolhido() {
       const novo = !r;
       document.documentElement.dataset.menu = novo ? "recolhido" : "aberto";
       try {
-        localStorage.setItem("garimpo:menu", novo ? "recolhido" : "aberto");
+        localStorage.setItem("faro:menu", novo ? "recolhido" : "aberto");
       } catch {
         /* sem armazenamento */
       }
@@ -200,7 +200,6 @@ function Navegacao({ grupos, ativo, caminho, mini }: { grupos: Grupo[]; ativo: (
   const [pos, setPos] = useState<{ y: number; h: number } | null>(null);
   // Recolhido, o nome aparece numa etiqueta "fixed": assim a lista pode rolar sem cortar a etiqueta.
   const [etiqueta, setEtiqueta] = useState<{ nome: string; top: number; left: number } | null>(null);
-  const pedagioPendente = usePedagioPendente();
   useLayoutEffect(() => {
     const medir = () => {
       const base = caixa.current;
@@ -268,14 +267,12 @@ function Navegacao({ grupos, ativo, caminho, mini }: { grupos: Grupo[]; ativo: (
                         <Icone nome={i.icone} className="h-[17px] w-[17px]" />
                       </span>
                       {!mini && <span className="flex-1 truncate">{i.nome}</span>}
-                      {!mini && i.href === "/pedagio" && pedagioPendente ? <Cancela /> : null}
                       {!!i.conta &&
                         (mini ? (
                           <span className="num absolute right-1 top-1 grid h-4 min-w-4 place-items-center rounded-full bg-info px-1 text-[10px] text-white">{i.conta > 9 ? "9+" : i.conta}</span>
                         ) : (
                           <span className="num rounded-full bg-info px-1.5 text-[11px] leading-[18px] text-white">{i.conta > 99 ? "99+" : i.conta}</span>
                         ))}
-                      {mini && i.href === "/pedagio" && pedagioPendente ? <span className="pulso absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-[#e3ad35]" /> : null}
                     </Link>
                   </li>
                 );
@@ -290,44 +287,5 @@ function Navegacao({ grupos, ativo, caminho, mini }: { grupos: Grupo[]; ativo: (
         </span>
       )}
     </nav>
-  );
-}
-
-/** Ainda falta pagar o pedágio? (guardado no navegador pela página Pedágio) */
-function usePedagioPendente() {
-  const [pendente, setPendente] = useState(false);
-  useEffect(() => {
-    const ler = () => {
-      try {
-        setPendente((JSON.parse(localStorage.getItem("garimpo:pedagio") ?? "[]") as string[]).length < 4);
-      } catch {
-        setPendente(true);
-      }
-    };
-    ler();
-    window.addEventListener("storage", ler);
-    window.addEventListener("garimpo:pedagio", ler);
-    return () => {
-      window.removeEventListener("storage", ler);
-      window.removeEventListener("garimpo:pedagio", ler);
-    };
-  }, []);
-  return pendente;
-}
-
-/** Cancela de pedágio que pula de tempos em tempos, como uma notificação. */
-export function Cancela() {
-  return (
-    <span className="pulso relative grid h-6 w-7 place-items-center rounded-full bg-[#e3ad35]/15" title="Pedágio pendente" aria-label="Pedágio pendente">
-      <svg viewBox="0 0 24 20" className="cancela-pula h-[15px] w-[18px] overflow-visible" aria-hidden>
-        <rect x="3" y="7" width="4" height="12" rx="1.5" fill="#3d4450" />
-        <rect x="1.5" y="17.5" width="7" height="2.5" rx="1" fill="#3d4450" />
-        <g className="cancela-braco">
-          <rect x="4" y="8" width="19" height="4" rx="2" fill="#fff" stroke="#c0262d" strokeWidth="0.8" />
-          <path d="M8 8h3l-2 4H6zM14 8h3l-2 4h-3zM20 8h2.5v1.5L21 12h-3z" fill="#c0262d" />
-        </g>
-        <circle cx="5" cy="10" r="1.6" fill="#e3ad35" />
-      </svg>
-    </span>
   );
 }

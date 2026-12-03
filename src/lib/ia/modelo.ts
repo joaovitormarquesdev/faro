@@ -93,7 +93,7 @@ export async function chamarCom(p: Pedido): Promise<RespostaIa> {
     headers: {
       "content-type": "application/json",
       ...(chave ? { authorization: `Bearer ${chave}` } : {}),
-      ...(p.provedor === "openrouter" ? { "HTTP-Referer": "https://github.com/matheusmongarde/garimpo", "X-Title": "Garimpo" } : {}),
+      ...(p.provedor === "openrouter" ? { "HTTP-Referer": "https://github.com/joaovitormarquesdev/faro", "X-Title": "Faro" } : {}),
     },
     body: JSON.stringify({
       model: modelo,

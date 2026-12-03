@@ -12,7 +12,7 @@ export const metadata = { title: "API e chaves" };
 
 export default async function Chaves() {
   const [chaves, base] = await Promise.all([db.chaveApi.findMany({ orderBy: { criadoEm: "desc" } }), enderecoPublico()]);
-  const prompt = `Você opera a prospecção pelo sistema em ${base}.\n1. Leia GET ${base}/api/v1 (o mapa da API) e GET ${base}/api/v1/skills?conteudo=1.\n2. Siga a skill 00-operador-garimpo e as de prospecção.\n3. Use sempre o header Authorization: Bearer <CHAVE>.`;
+  const prompt = `Você opera a prospecção pelo sistema em ${base}.\n1. Leia GET ${base}/api/v1 (o mapa da API) e GET ${base}/api/v1/skills?conteudo=1.\n2. Siga a skill 00-operador-faro e as de prospecção.\n3. Use sempre o header Authorization: Bearer <CHAVE>.`;
   const areas = [...new Set(ROTAS.map((r) => r.area))];
   return (
     <>

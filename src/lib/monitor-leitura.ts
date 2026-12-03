@@ -70,7 +70,7 @@ export function duracao(inicio: Date, fim: Date | null = null) {
   return `${Math.floor(h / 24)} dias`;
 }
 
-/** Classe da fonte: mono só para número ("sem dados" fica na fonte do texto, como no resto do Garimpo). */
+/** Classe da fonte: mono só para número ("sem dados" fica na fonte do texto, como no resto do Faro). */
 export const numero = (texto: string) => (/^[0-9]/.test(texto) ? "num" : "text-tinta-3");
 
 export const pct = (v: number | null) => (v == null ? "sem dados" : `${v.toLocaleString("pt-BR", { maximumFractionDigits: 2 })}%`);

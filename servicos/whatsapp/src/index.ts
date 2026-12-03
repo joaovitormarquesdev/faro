@@ -1,13 +1,13 @@
 /**
- * WhatsApp do Garimpo — serviço local (127.0.0.1 por padrão; WHATSAPP_HOST=0.0.0.0 no Docker).
+ * WhatsApp do Faro — serviço local (127.0.0.1 por padrão; WHATSAPP_HOST=0.0.0.0 no Docker).
  *
  * - Uma sessão Baileys, salva em disco (.sessao/). Conecta por QR code, mostrado na página Conversas.
- * - A Garimpo fala com ele por HTTP com o cabeçalho x-whatsapp-token (= WHATSAPP_TOKEN).
- * - Só recebe e envia: avisa a Garimpo de cada mensagem (POST /api/prospeccao/whatsapp/evento) e
- *   envia o que a Garimpo mandar (POST /enviar). Quem decide o que dizer é o agente externo, pela
- *   API da Garimpo. Sem banco aqui.
+ * - A Faro fala com ele por HTTP com o cabeçalho x-whatsapp-token (= WHATSAPP_TOKEN).
+ * - Só recebe e envia: avisa a Faro de cada mensagem (POST /api/prospeccao/whatsapp/evento) e
+ *   envia o que a Faro mandar (POST /enviar). Quem decide o que dizer é o agente externo, pela
+ *   API da Faro. Sem banco aqui.
  *
- * Números: a Garimpo guarda só dígitos com DDD (sem o 55). Para enviar, /verificar acha o JID que
+ * Números: a Faro guarda só dígitos com DDD (sem o 55). Para enviar, /verificar acha o JID que
  * o WhatsApp aceita (com e sem o nono dígito, via onWhatsApp). Conversa que chega por @lid tem o
  * telefone resolvido pelo remoteJidAlt ou pelo mapa LID→PN do Baileys.
  */
@@ -54,7 +54,7 @@ let numero: string | null = null;
 let iniciando = false;
 let tentativas = 0;
 let desligando = false;
-/** Ids que este serviço enviou: o eco deles em messages.upsert não volta para a Garimpo. */
+/** Ids que este serviço enviou: o eco deles em messages.upsert não volta para a Faro. */
 const enviados = new Set<string>();
 
 const dorme = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -79,7 +79,7 @@ async function conectar() {
       ...(version ? { version } : {}),
       auth: state,
       logger: log,
-      browser: Browsers.macOS("Garimpo"),
+      browser: Browsers.macOS("Faro"),
       markOnlineOnConnect: false,
       syncFullHistory: false,
     });
@@ -147,7 +147,7 @@ async function desconectar() {
 }
 
 // ---------------------------------------------------------------------------
-// Mensagens que chegam → Garimpo
+// Mensagens que chegam → Faro
 // ---------------------------------------------------------------------------
 
 function textoDa(m: WAMessage): { texto: string; tipo: string } | null {
@@ -191,7 +191,7 @@ async function repassar(s: WASocket, m: WAMessage) {
   if (!conteudo) return;
   const telefone = await telefoneDo(s, m);
   const ts = Number(m.messageTimestamp ?? 0);
-  // Áudio: baixa aqui e manda junto, para a Garimpo guardar e transcrever.
+  // Áudio: baixa aqui e manda junto, para a Faro guardar e transcrever.
   let audio: { base64: string; mimetype: string } | null = null;
   if (conteudo.tipo === "audio") {
     try {
@@ -216,7 +216,7 @@ async function repassar(s: WASocket, m: WAMessage) {
   });
 }
 
-/** POST na Garimpo com o token; tenta de novo por até ~2 min se ela estiver fora. */
+/** POST na Faro com o token; tenta de novo por até ~2 min se ela estiver fora. */
 async function avisarApp(caminho: string, corpo: unknown, tentativasMax = 6) {
   for (let i = 0; i < tentativasMax; i++) {
     try {
@@ -227,10 +227,10 @@ async function avisarApp(caminho: string, corpo: unknown, tentativasMax = 6) {
         signal: AbortSignal.timeout(60_000),
       });
       if (r.ok || (r.status >= 400 && r.status < 500)) return r.ok;
-    } catch { /* Garimpo fora do ar: tenta de novo */ }
+    } catch { /* Faro fora do ar: tenta de novo */ }
     await dorme(2_000 * 2 ** i);
   }
-  console.error(`[whatsapp] não consegui avisar a Garimpo (${caminho})`);
+  console.error(`[whatsapp] não consegui avisar a Faro (${caminho})`);
   return false;
 }
 
@@ -382,7 +382,7 @@ const server = http.createServer((req, res) => {
 server.headersTimeout = 30_000;
 
 server.listen(PORT, HOST, async () => {
-  console.log(`[whatsapp] ouvindo em http://${HOST}:${PORT} · Garimpo em ${APP_URL}`);
+  console.log(`[whatsapp] ouvindo em http://${HOST}:${PORT} · Faro em ${APP_URL}`);
   if (!TOKEN) console.warn("[whatsapp] WHATSAPP_TOKEN não definido: todas as rotas com token responderão 401.");
   if (await temSessaoSalva()) void conectar();
 });

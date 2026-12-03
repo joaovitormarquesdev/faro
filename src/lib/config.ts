@@ -165,7 +165,7 @@ export async function salvarConversa(c: Partial<ConfigConversa>) {
 // ---------------------------------------------------------------- geral
 
 export type ConfigGeral = { nomeSistema: string; appUrl: string; validadePreviaDias: number };
-export const GERAL_PADRAO: ConfigGeral = { nomeSistema: "Garimpo", appUrl: "", validadePreviaDias: 30 };
+export const GERAL_PADRAO: ConfigGeral = { nomeSistema: "Faro", appUrl: "", validadePreviaDias: 30 };
 /**
  * Monitoramento dos sites: opcional, como Rastro, WhatsApp e voz. Liga no `npm run setup`
  * (gera MONITOR_TOKEN no .env); sem o token não há tela Sites, status na ficha nem testes.

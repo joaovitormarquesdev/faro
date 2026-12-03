@@ -76,7 +76,7 @@ export async function importarGithub(endereco: string, token?: string): Promise<
   const m = endereco.trim().match(/github\.com\/([^/\s]+)\/([^/\s#?]+?)(?:\.git)?(?:\/tree\/([^/\s]+)(\/[^\s#?]*)?)?\/?$/i);
   if (!m) throw new Error("Endereço inválido. Use https://github.com/dono/repositorio");
   const [, dono, repo, ramoUrl, subpasta] = m;
-  const h: Record<string, string> = { accept: "application/vnd.github+json", "user-agent": "garimpo" };
+  const h: Record<string, string> = { accept: "application/vnd.github+json", "user-agent": "faro" };
   if (token) h.authorization = `Bearer ${token}`;
   const api = `https://api.github.com/repos/${dono}/${repo}`;
   const info = await fetch(api, { headers: h });

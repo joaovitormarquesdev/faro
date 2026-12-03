@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 
 import { LogoMarca } from "@/components/marcas";
 import { Mascote } from "@/components/mascote";
+import { AUTOR, ORIGEM, REDES } from "@/lib/marca";
 
 /** Imagem da tela de entrada: coloque public/entrada.jpg (ou .png/.webp). */
 function imagemEntrada(): string | null {
@@ -91,9 +92,18 @@ export function TelaAcesso({ nomeSistema, titulo, sub, children }: { nomeSistema
           <div className="mt-7">{children}</div>
         </div>
         <p className="text-center text-[12px] text-tinta-3">
-          Projeto aberto, grátis para sempre. O pedágio é seguir o{" "}
-          <a href="https://x.com/mongarde_" target="_blank" rel="noreferrer" className="link">
-            @mongarde_
+          Projeto aberto, grátis para sempre. Feito por {AUTOR.nome}
+          {REDES.map((r) => (
+            <span key={r.url}>
+              {" · "}
+              <a href={r.url} target="_blank" rel="noreferrer" className="link">
+                {r.rotulo}
+              </a>
+            </span>
+          ))}
+          . Começou como fork do{" "}
+          <a href={ORIGEM.url} target="_blank" rel="noreferrer" className="link">
+            {ORIGEM.nome}
           </a>
           .
         </p>

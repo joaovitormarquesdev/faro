@@ -1,8 +1,8 @@
 {
-  "name": "garimpo-monitor",
+  "name": "faro-monitor",
   "version": "0.1.0",
   "private": true,
-  "description": "Teste automático dos sites dos clientes: chama o Garimpo a cada 5 minutos. Sem dependências.",
+  "description": "Teste automático dos sites dos clientes: chama o Faro a cada 5 minutos. Sem dependências.",
   "type": "module",
   "scripts": {
     "start": "node index.mjs"

@@ -1,7 +1,7 @@
 /**
  * CPF e CNPJ do cliente. A validação e a máscara vêm do modelo de contrato do
  * painel-crm-sites (lib/contrato/modelo.ts, MIT); aqui só a ponte para o
- * tipo de pessoa do Garimpo ("PF" | "PJ"). O CNPJ aceita letras (alfanumérico de 2026).
+ * tipo de pessoa do Faro ("PF" | "PJ"). O CNPJ aceita letras (alfanumérico de 2026).
  */
 import { cnpjValido, cpfValido, mascararDocumento, soCnpj, soDigitos } from "@/lib/contrato/modelo";
 

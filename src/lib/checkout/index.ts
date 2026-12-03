@@ -153,7 +153,7 @@ const baseAsaas = (v: Valores) => (v.sandbox === true ? "https://api-sandbox.asa
 async function criarAsaas(v: Valores, c: NovaCobranca, token: string, base: string): Promise<Criado> {
   const r = await fetch(`${baseAsaas(v)}/paymentLinks`, {
     method: "POST",
-    headers: { access_token: String(v.apiKey), "content-type": "application/json", "user-agent": "garimpo" },
+    headers: { access_token: String(v.apiKey), "content-type": "application/json", "user-agent": "faro" },
     body: JSON.stringify({
       name: c.titulo.slice(0, 250),
       description: c.descricao ?? undefined,
@@ -171,7 +171,7 @@ async function criarAsaas(v: Valores, c: NovaCobranca, token: string, base: stri
 
 async function conferirAsaas(v: Valores, linkId: string | null): Promise<boolean> {
   if (!linkId) return false;
-  const r = await fetch(`${baseAsaas(v)}/payments?paymentLink=${encodeURIComponent(linkId)}&limit=10`, { headers: { access_token: String(v.apiKey), "user-agent": "garimpo" }, cache: "no-store" });
+  const r = await fetch(`${baseAsaas(v)}/payments?paymentLink=${encodeURIComponent(linkId)}&limit=10`, { headers: { access_token: String(v.apiKey), "user-agent": "faro" }, cache: "no-store" });
   if (!r.ok) return false;
   const d = (await r.json()) as { data?: { status?: string }[] };
   return (d.data ?? []).some((p) => ["RECEIVED", "CONFIRMED", "RECEIVED_IN_CASH"].includes(p.status ?? ""));

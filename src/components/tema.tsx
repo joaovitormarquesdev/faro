@@ -22,11 +22,11 @@ export function aplicarTema(t: Tema) {
   const trocar = () => {
     raiz.dataset.tema = t;
     try {
-      localStorage.setItem("garimpo:tema", t);
+      localStorage.setItem("faro:tema", t);
     } catch {
       /* sem armazenamento */
     }
-    window.dispatchEvent(new CustomEvent("garimpo:tema", { detail: t }));
+    window.dispatchEvent(new CustomEvent("faro:tema", { detail: t }));
   };
   raiz.classList.add("sem-transicao");
   const doc = document as Document & { startViewTransition?: (f: () => void) => { finished: Promise<void> } };
@@ -46,11 +46,11 @@ export function useTema(): Tema {
     const ler = () => setTema(temaAtual());
     ler();
     const mq = window.matchMedia("(prefers-color-scheme: dark)");
-    window.addEventListener("garimpo:tema", ler);
+    window.addEventListener("faro:tema", ler);
     window.addEventListener("storage", ler);
     mq.addEventListener("change", ler);
     return () => {
-      window.removeEventListener("garimpo:tema", ler);
+      window.removeEventListener("faro:tema", ler);
       window.removeEventListener("storage", ler);
       mq.removeEventListener("change", ler);
     };

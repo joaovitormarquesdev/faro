@@ -34,14 +34,14 @@ export function BarraTopo({ naoLidas = 0, telas }: { naoLidas?: number; telas: {
   useEffect(() => {
     const ler = () => {
       try {
-        setNovidade(localStorage.getItem("garimpo:novidade-vista") !== NOVIDADE_ATUAL);
+        setNovidade(localStorage.getItem("faro:novidade-vista") !== NOVIDADE_ATUAL);
       } catch {
         /* sem armazenamento */
       }
     };
     ler();
-    window.addEventListener("garimpo:novidade", ler);
-    return () => window.removeEventListener("garimpo:novidade", ler);
+    window.addEventListener("faro:novidade", ler);
+    return () => window.removeEventListener("faro:novidade", ler);
   }, []);
   useEffect(() => {
     setHoje(new Date().toLocaleDateString("pt-BR", { weekday: "short", day: "2-digit", month: "short" }).replace(/\./g, "").replace(/^./, (c) => c.toUpperCase()));
@@ -61,7 +61,7 @@ export function BarraTopo({ naoLidas = 0, telas }: { naoLidas?: number; telas: {
       </div>
       <PilulaTema className="inline-flex shrink-0" style={{ display: "inline-flex", justifySelf: "center" }} />
       <nav aria-label="Atalhos" className="flex min-w-0 items-center justify-end gap-2">
-        <Link href="/obrigado#novidades" className={redondo} style={tam} title={novidade ? "O Garimpo foi aprimorado: veja as novidades" : "Novidades e estrelas"} aria-label={novidade ? "Novidades (tem coisa nova)" : "Novidades"}>
+        <Link href="/obrigado#novidades" className={redondo} style={tam} title={novidade ? "O Faro foi aprimorado: veja as novidades" : "Novidades e estrelas"} aria-label={novidade ? "Novidades (tem coisa nova)" : "Novidades"}>
           <Sparkles className="h-4 w-4" />
           {novidade && <span className="absolute right-0 top-0 h-2.5 w-2.5 rounded-full border-2 border-superficie bg-[#e3ad35]" />}
         </Link>

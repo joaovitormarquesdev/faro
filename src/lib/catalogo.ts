@@ -200,7 +200,7 @@ export const GRUPOS: Grupo[] = [
         ondePegar: { texto: "Resend → API Keys", link: "https://resend.com/api-keys" },
         campos: [
           { id: "apiKey", rotulo: "API key", secreto: true, exemplo: "re_…" },
-          { id: "remetente", rotulo: "Remetente", tipo: "email", exemplo: "Garimpo <avisos@seudominio.com>", dica: "Domínio verificado no Resend. Para testar: onboarding@resend.dev" },
+          { id: "remetente", rotulo: "Remetente", tipo: "email", exemplo: "Faro <avisos@seudominio.com>", dica: "Domínio verificado no Resend. Para testar: onboarding@resend.dev" },
         ],
       },
     ],
@@ -394,11 +394,11 @@ export const GRUPOS: Grupo[] = [
         id: "cloudflare_pages",
         nome: "Cloudflare Pages",
         resumo: "Cada prévia vira um site próprio em seu-projeto.pages.dev, grátis, rápido e no ar mesmo com o seu computador desligado.",
-        ondePegar: { texto: "Cloudflare → criar token com Cloudflare Pages: Edit (abre já preenchido)", link: "https://dash.cloudflare.com/?to=/:account/api-tokens&permissionGroupKeys=%5B%7B%22key%22%3A%22page%22%2C%22type%22%3A%22edit%22%7D%5D&name=Garimpo%20-%20pr%C3%A9vias" },
+        ondePegar: { texto: "Cloudflare → criar token com Cloudflare Pages: Edit (abre já preenchido)", link: "https://dash.cloudflare.com/?to=/:account/api-tokens&permissionGroupKeys=%5B%7B%22key%22%3A%22page%22%2C%22type%22%3A%22edit%22%7D%5D&name=Faro%20-%20pr%C3%A9vias" },
         campos: [
           { id: "accountId", rotulo: "Account ID", exemplo: "0123456789abcdef0123456789abcdef", dica: "Na página inicial do Cloudflare, menu ⋯ da conta → Copy account ID (ou na lateral de Workers & Pages)." },
           { id: "apiToken", rotulo: "API token", secreto: true, dica: "Account → Cloudflare Pages → Edit. Veja o passo a passo acima." },
-          { id: "projeto", rotulo: "Nome do projeto", exemplo: "garimpo-previas", opcional: true, dica: "Letras minúsculas, números e hífen. Se não existir, o Garimpo cria. Vazio = garimpo-previas." },
+          { id: "projeto", rotulo: "Nome do projeto", exemplo: "faro-previas", opcional: true, dica: "Letras minúsculas, números e hífen. Se não existir, o Faro cria. Vazio = faro-previas." },
           { id: "automatico", rotulo: "Publicar sozinho cada prévia nova", tipo: "booleano", opcional: true },
         ],
       },

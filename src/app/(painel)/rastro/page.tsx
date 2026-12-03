@@ -13,12 +13,12 @@ export default async function Rastro() {
   return (
     <>
       <header className="mb-8 max-w-[720px]">
-        <h1 className="text-[34px] leading-[1.02] sm:text-[44px]">O que vamos garimpar hoje?</h1>
+        <h1 className="text-[34px] leading-[1.02] sm:text-[44px]">O que vamos farejar hoje?</h1>
         <p className="mt-3 text-[16px] text-tinta-3">
           {fontes.length > 1 ? `Procura ao mesmo tempo em ${fontes.map((f) => NOME_FONTE[f.id]).join(", ")} e junta os repetidos.` : "Procura no Google Maps com um navegador de verdade."}{oferta.tipo === "site" ? " Sem site, nota alta e celular é o alvo mais quente." : " Nota alta, movimento e celular é o alvo mais quente."}
           {achados > 0 && (
             <>
-              {" "}Já garimpou <b className="font-semibold text-tinta">{achados.toLocaleString("pt-BR")}</b> lugares,{" "}
+              {" "}Já farejou <b className="font-semibold text-tinta">{achados.toLocaleString("pt-BR")}</b> lugares,{" "}
               <Link href="/oportunidades" className="link">
                 todos em Oportunidades
               </Link>

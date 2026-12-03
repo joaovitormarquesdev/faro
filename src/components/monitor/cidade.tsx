@@ -2,7 +2,7 @@
  * "Saúde dos sites": uma coluna por site em perspectiva isométrica, em SVG no servidor.
  * Portado do painel-crm-sites (MIT): sites/CidadeIsometrica.tsx e sites/tipos.ts.
  * Altura = tempo de resposta; cor = estado; fora do ar fica na frente com um alerta.
- * (A versão 3D do painel usa three.js, que o Garimpo não tem.)
+ * (A versão 3D do painel usa three.js, que o Faro não tem.)
  */
 export type ColunaSite = { id: string; nome: string; cliente: string; status: "NO_AR" | "FORA" | null; ms: number | null };
 

@@ -10,11 +10,11 @@ export function criarEstiloMapa(tema: TemaMapa): StyleSpecification {
   return estiloNoturno();
 }
 
-/** Noturno do Garimpo: fundo grafite, água em cinza-azulado, ruas claras e prédios 3D escuros, para os pontos e o calor aparecerem. */
+/** Noturno do Faro: fundo grafite, água em cinza-azulado, ruas claras e prédios 3D escuros, para os pontos e o calor aparecerem. */
 function estiloNoturno(): StyleSpecification {
   return {
     version: 8,
-    name: "Garimpo Noturno",
+    name: "Faro Noturno",
     glyphs: GLYPHS_URL,
     sources: {
       openmaptiles: {
@@ -243,7 +243,7 @@ function estiloNoturno(): StyleSpecification {
 function estiloClean(): StyleSpecification {
   return {
     version: 8,
-    name: "Garimpo Clean",
+    name: "Faro Clean",
     glyphs: GLYPHS_URL,
     sources: {
       openmaptiles: {
