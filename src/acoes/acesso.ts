@@ -80,8 +80,10 @@ export async function redefinirSenha(_: Resultado, f: FormData): Promise<Resulta
   if (!r.success) return { ok: false, mensagem: r.error.issues[0].message };
   const t = await db.tokenSenha.findUnique({ where: { hash: sha256(token) } });
   if (!t || t.usadoEm || t.expiraEm < new Date()) return { ok: false, mensagem: "Link vencido ou já usado. Peça outro." };
+  // Marca o token antes de trocar a senha: dois envios ao mesmo tempo, só um passa.
+  const usado = await db.tokenSenha.updateMany({ where: { id: t.id, usadoEm: null }, data: { usadoEm: new Date() } });
+  if (!usado.count) return { ok: false, mensagem: "Link vencido ou já usado. Peça outro." };
   const u = await db.usuario.update({ where: { id: t.usuarioId }, data: { senhaHash: await hashSenha(r.data), versaoSessao: { increment: 1 } } });
-  await db.tokenSenha.update({ where: { id: t.id }, data: { usadoEm: new Date() } });
   await abrirSessao(u.id, u.versaoSessao);
   redirect("/");
 }

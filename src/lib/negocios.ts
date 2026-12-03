@@ -68,7 +68,7 @@ export async function avancarEtapa(id: string, para: Etapa, autor: Autor, c: Cli
 }
 
 /** Mover à mão (arrastar na esteira, API): vai para qualquer etapa. */
-export async function moverEtapa(id: string, para: Etapa, autor: Autor, opcoes: { valorFechado?: number | null; motivo?: Motivo | null } = {}, c: Cliente = db) {
+export async function moverEtapa(id: string, para: Etapa, autor: Autor, opcoes: { valorFechado?: Prisma.NegocioUpdateInput["valorFechado"]; motivo?: Motivo | null } = {}, c: Cliente = db) {
   const n = await c.negocio.findUnique({ where: { id }, select: { etapa: true, contatadoEm: true } });
   if (!n) return false;
   if (n.etapa === para && para !== "FECHADO") return false;
