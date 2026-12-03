@@ -91,10 +91,10 @@ export default async function Clientes({ searchParams }: { searchParams: Promise
                   {c.valorMensal != null ? (
                     <>
                       {brl(c.valorMensal)}
-                      <span className="text-[12px] text-tinta-3">/mês</span>
+                      <span className="font-sans text-[12px] text-tinta-3">/mês</span>
                     </>
                   ) : (
-                    <span className="text-[13px] text-tinta-3">sem mensalidade</span>
+                    <span className="font-sans text-[13px] text-tinta-3">sem mensalidade</span>
                   )}
                 </span>
               </Link>

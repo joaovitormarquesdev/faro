@@ -86,7 +86,7 @@ export default async function Cliente({ params, searchParams }: { params: Promis
                       {s.nome && s.dominio && <span>{s.dominio}</span>}
                       {s.plataforma && <span>{s.plataforma}</span>}
                       {s.entregueEm && <span>entregue {s.entregueEm.toLocaleDateString("pt-BR", { timeZone: "UTC" })}</span>}
-                      {s.valorImplantacao != null ? <span className="num">implantação {brl(s.valorImplantacao)}</span> : null}
+                      {s.valorImplantacao != null ? <span>implantação <span className="num">{brl(s.valorImplantacao)}</span></span> : null}
                     </p>
                     {s.observacoes && <p className="mt-1.5 whitespace-pre-line text-[13px] text-tinta-2">{s.observacoes}</p>}
                   </div>
@@ -166,7 +166,7 @@ export default async function Cliente({ params, searchParams }: { params: Promis
               </li>
               <li className="flex items-start gap-3">
                 <FileText className="mt-0.5 h-4 w-4 shrink-0 text-tinta-3" />
-                <span className="num">{c.documento ? documentoLegivel(c.documento) : <span className="text-tinta-3">Sem CPF/CNPJ</span>}</span>
+                {c.documento ? <span className="num">{documentoLegivel(c.documento)}</span> : <span className="text-tinta-3">Sem CPF/CNPJ</span>}
               </li>
               {c.representante && (
                 <li className="flex items-start gap-3">
