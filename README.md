@@ -59,6 +59,7 @@ Abra **http://localhost:3000**. A primeira tela cria a sua conta (nome, e-mail, 
 
 ## Atualizações
 
+- **04/12/2026 · Testes automáticos.** `npm test` confere valores, CPF/CNPJ, telefones, sites e erros. Erros do banco também não vazam mais nas telas do painel, e número estrangeiro com `+` não ganha mais o 55 do Brasil.
 - **04/12/2026 · Erros tratados.** Tela própria quando algo quebra ("Tentar de novo"), página de não encontrado, mensagens de validação em português e erros do banco que não vazam mais na API (ficam no log, com um código para achar).
 - **03/12/2026 · Faro v0.4: nome novo, pós-venda e monitoramento.**
   - **Faro:** nome, logo e mascote novos. O banco antigo `dados/garimpo.db` vira `dados/faro.db` sozinho.
@@ -196,6 +197,8 @@ Em **Conexões**, cada provedor mostra o endereço para colar no painel dele. Se
 | `npm run build && npm start` | produção |
 | `npm run db` | aplica o banco depois de trocar a `DATABASE_URL` |
 | `npm run senha` | troca a senha de alguém direto no banco |
+| `npm test` | testes automáticos (Node 22.18 ou mais novo), sem banco nem contas |
+| `npm run typecheck` | confere os tipos do TypeScript |
 
 ## Problemas comuns
 
@@ -215,6 +218,7 @@ prisma/            banco (schema.base.prisma vira SQLite ou Postgres)
 servicos/rastro    buscador do Google Maps (Playwright)
 servicos/whatsapp  WhatsApp por QR code (Baileys)
 skills/            skills que entram na instalação
+testes/            testes automáticos (npm test)
 ```
 
 ## Tecnologias
