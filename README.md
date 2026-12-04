@@ -59,27 +59,15 @@ Abra **http://localhost:3000**. A primeira tela cria a sua conta (nome, e-mail, 
 
 ## Atualizações
 
+- **04/12/2026 · Erros tratados.** Tela própria quando algo quebra ("Tentar de novo"), página de não encontrado, mensagens de validação em português e erros do banco que não vazam mais na API (ficam no log, com um código para achar).
 - **03/12/2026 · Faro v0.4: nome novo, pós-venda e monitoramento.**
-  - **Faro:** nome, logo e mascote novos (uma raposa branca: faro para achar cliente; os olhos piscam e seguem o mouse). O banco antigo `dados/garimpo.db` vira `dados/faro.db` sozinho.
+  - **Faro:** nome, logo e mascote novos. O banco antigo `dados/garimpo.db` vira `dados/faro.db` sozinho.
   - **Clientes:** negócio fechado vira cliente, com ficha, sites, mensalidade e anotações.
-  - **Monitoramento:** o Faro testa se os sites dos clientes estão no ar, com teste automático opcional a cada 5 minutos.
-  - **Janela do Chromium:** mostre ou esconda o Rastro em Conexões → Rastro, e abra a janela para resolver um captcha.
-  - **CNPJ com letras:** o formato novo da Receita (julho de 2026) já é aceito.
+  - **Monitoramento:** testa se os sites dos clientes estão no ar, com teste automático opcional a cada 5 minutos.
+  - **Janela do Chromium:** mostre ou esconda o Rastro em Conexões → Rastro para resolver um captcha.
+  - **Correções:** assinatura do WhatsApp da Meta, pagamento e senha em corrida, prévias no Cloudflare, áudio e vídeo com avanço, CNPJ com letras (formato da Receita de julho de 2026).
 
-As versões abaixo são do Garimpo original:
-
-- **03/12/2026 · v0.3: território, mira, prévias no ar e rastreamento.**
-  - **Mapa de oportunidades:** toda busca fica guardada, com mapa de calor e o raio-x de quem ninguém abordou ainda.
-  - **Farejar ao redor:** clique num negócio no mapa, escolha 5, 10, 20 ou 50 km e os nichos (mesmo tipo, outros, mistura ou os seus), e o Faro varre a área.
-  - **Rastro mais rápido:** lê a lista do Maps direto do JSON, sem abrir lugar por lugar. Ao estourar o tempo, devolve o que já achou em vez de perder tudo.
-  - **"Só sem site" de verdade:** Instagram, Facebook, Linktree e WhatsApp não contam como site, e o link aparece clicável no cartão.
-  - **Todas as fontes juntas:** Rastro, Google Places, Serper e OpenStreetMap buscam ao mesmo tempo, com o ícone de cada uma, e o repetido vira um lugar só.
-  - **Prévias no Cloudflare Pages:** cada prévia vira um site próprio (`negocio.seu-projeto.pages.dev`), no ar mesmo com o seu computador desligado. O passo a passo do token está em Conexões → Publicação.
-  - **Rastreamento:** quem abriu cada prévia, onde clicou (mapa de calor em cima da prévia de verdade), até onde rolou e quem foi pro WhatsApp.
-  - **Vende qualquer coisa:** em Conta e sistema → "O que você vende" (site, marketing, social media, sistema, produto, serviço). A chance no mapa e a IA se ajustam.
-  - **Visual novo:** Visão geral redesenhada, topo com o nome da tela e a pílula claro/escuro, troca de tema sem piscar (inclusive no mapa) e a página **Obrigado e novidades** com as estrelas contando ao vivo.
-  - Achados e ideias do [@vallades](https://github.com/vallades) (PRs [#4](https://github.com/matheusmongarde/garimpo/pull/4), [#5](https://github.com/matheusmongarde/garimpo/pull/5) e [#6](https://github.com/matheusmongarde/garimpo/pull/6)), do [@ramosxzz](https://github.com/ramosxzz) ([PR #8](https://github.com/matheusmongarde/garimpo/pull/8)), do [@joaovitormarquesdev](https://github.com/joaovitormarquesdev) ([issue #10](https://github.com/matheusmongarde/garimpo/issues/10) e [PR #11](https://github.com/matheusmongarde/garimpo/pull/11)) e do [@codelemos](https://github.com/codelemos) ([issue #7](https://github.com/matheusmongarde/garimpo/issues/7)). As correções foram reescritas aqui, com teste. Valeu, pessoal!
-- **30/11/2026 · v0.2: IA, voz, travas e custos.** Conversas com cara de WhatsApp, áudio transcrito, IA que responde (rascunho ou sozinha) com Claude, ChatGPT, Gemini, Grok, DeepSeek ou OpenRouter, voz grátis no seu computador e ElevenLabs (inclusive a sua voz clonada), travas com teto de gasto e o módulo de Custos. Pedido do [@Casmei](https://github.com/Casmei) nas issues [#1](https://github.com/matheusmongarde/garimpo/issues/1) e [#2](https://github.com/matheusmongarde/garimpo/issues/2). Valeu!
+Versões anteriores (v0.1 a v0.3) são do Garimpo original: veja as [novidades no repositório do Garimpo](https://github.com/matheusmongarde/garimpo#atualizações).
 
 ## Sobre
 

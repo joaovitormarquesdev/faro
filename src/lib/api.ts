@@ -52,8 +52,11 @@ export function rota<P = Record<string, string>>(fn: (req: Request, quem: Quem, 
     } catch (e) {
       if (e instanceof ErroApi) return erro(e.status, e.codigo, e.message, e.extra);
       if (e instanceof z.ZodError) return erro(400, "parametros_invalidos", "Parâmetros inválidos.", { problemas: e.issues.map((i) => ({ campo: i.path.join("."), mensagem: i.message })) });
-      console.error("[api]", e);
-      return erro(500, "erro_interno", e instanceof Error ? e.message : "Erro interno.");
+      const codigo = aleatorio(6);
+      console.error(`[api] ${codigo}`, e);
+      // Mensagens nossas (new Error("CPF inválido…")) ajudam quem chamou; as do Prisma expõem SQL e schema, ficam só no log.
+      const nossa = e instanceof Error && !e.name.startsWith("PrismaClient") ? e.message : null;
+      return erro(500, "erro_interno", nossa || `Erro interno. Veja o log do servidor (código ${codigo}).`, { codigo });
     }
   };
 }
