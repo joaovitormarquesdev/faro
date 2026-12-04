@@ -5,6 +5,7 @@ import { z } from "zod";
 
 import { aleatorio, sha256 } from "@/lib/cripto";
 import { db } from "@/lib/db";
+import { mensagemSegura } from "@/lib/erros";
 import { usuarioAtual } from "@/lib/sessao";
 
 /**
@@ -52,11 +53,11 @@ export function rota<P = Record<string, string>>(fn: (req: Request, quem: Quem, 
     } catch (e) {
       if (e instanceof ErroApi) return erro(e.status, e.codigo, e.message, e.extra);
       if (e instanceof z.ZodError) return erro(400, "parametros_invalidos", "Parâmetros inválidos.", { problemas: e.issues.map((i) => ({ campo: i.path.join("."), mensagem: i.message })) });
-      const codigo = aleatorio(6);
-      console.error(`[api] ${codigo}`, e);
-      // Mensagens nossas (new Error("CPF inválido…")) ajudam quem chamou; as do Prisma expõem SQL e schema, ficam só no log.
-      const nossa = e instanceof Error && !e.name.startsWith("PrismaClient") ? e.message : null;
-      return erro(500, "erro_interno", nossa || `Erro interno. Veja o log do servidor (código ${codigo}).`, { codigo });
+      // Sempre com código, o mesmo do log; a mensagem do Prisma fica só no log.
+      const r = mensagemSegura(e, "api");
+      const codigo = r.codigo ?? aleatorio(6);
+      if (!r.codigo) console.error(`[api] ${codigo}`, e);
+      return erro(500, "erro_interno", r.mensagem, { codigo });
     }
   };
 }

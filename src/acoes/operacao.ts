@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 
 import type { Resultado } from "@/components/cliente";
+import { mensagemSegura } from "@/lib/erros";
 import { confirmarPagamento, criarCobranca } from "@/lib/checkout";
 import { EnvioBloqueado, enviarMensagem } from "@/lib/conversa";
 import { db } from "@/lib/db";
@@ -24,7 +25,7 @@ const eu = async () => {
   return { agente: "VOCE", agenteNome: u.nome };
 };
 const texto = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
-const falha = (e: unknown): Resultado => ({ ok: false, mensagem: e instanceof Error ? e.message : String(e) });
+const falha = (e: unknown): Resultado => ({ ok: false, mensagem: mensagemSegura(e, "operacao").mensagem });
 
 // ------------------------------------------------------------ Rastro
 
@@ -114,7 +115,7 @@ export async function buscarNoRastro(_: ResultadoBusca, f: FormData): Promise<Re
       }),
     };
   } catch (e) {
-    return { ok: false, mensagem: e instanceof Error ? e.message : String(e) };
+    return { ok: false, mensagem: mensagemSegura(e, "operacao").mensagem };
   }
 }
 
@@ -145,7 +146,7 @@ export async function farejarAoRedor(p: PedidoRaio): Promise<ResultadoRaio> {
     revalidatePath("/oportunidades");
     return { ok: true, buscaId: memoria?.buscaId, encontrados: res.lugares.length, novos: memoria?.novos ?? 0, avisos };
   } catch (e) {
-    return { ok: false, mensagem: e instanceof Error ? e.message : String(e) };
+    return { ok: false, mensagem: mensagemSegura(e, "operacao").mensagem };
   }
 }
 
