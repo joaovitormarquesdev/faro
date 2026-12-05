@@ -174,6 +174,7 @@ export const NOME_TIPO: Record<string, string> = {
   resposta: "IA respondendo leads",
   sugestao: "Sugestões (✨)",
   ia_escreve: "Pedir para a IA",
+  diagnostico: "Diagnóstico de site",
   teste: "Testes de conexão",
   transcricao: "Transcrição de áudio",
   voz: "Voz (áudios enviados)",

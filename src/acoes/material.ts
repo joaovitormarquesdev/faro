@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 
 import type { Resultado } from "@/components/cliente";
+import { mensagemSegura } from "@/lib/erros";
 import { novaChave } from "@/lib/api";
 import { pausarTesteAutomatico, salvarGeral, salvarOferta } from "@/lib/config";
 import { TIPOS_OFERTA, type TipoOferta } from "@/lib/oferta";
@@ -16,7 +17,7 @@ import { abrirSessao, exigirUsuario } from "@/lib/sessao";
 import { importarGithub, salvarSkill, sincronizarPasta, slugSkill } from "@/lib/skills";
 
 const t = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
-const falha = (e: unknown): Resultado => ({ ok: false, mensagem: e instanceof Error ? e.message : String(e) });
+const falha = (e: unknown): Resultado => ({ ok: false, mensagem: mensagemSegura(e, "material").mensagem });
 
 const slug = (s: string) =>
   s

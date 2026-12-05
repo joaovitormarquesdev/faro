@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
 import type { Resultado } from "@/components/cliente";
+import { mensagemSegura } from "@/lib/erros";
 import { avulsaParaNegocio, EnvioBloqueado, enviarAvulsa, enviarMensagem, retranscrever } from "@/lib/conversa";
 import { db } from "@/lib/db";
 import { responderAgora } from "@/lib/ia/agente";
@@ -16,7 +17,7 @@ const eu = async () => {
   const u = await exigirUsuario();
   return { agente: "VOCE", agenteNome: u.nome };
 };
-const falha = (e: unknown): Resultado => ({ ok: false, mensagem: e instanceof Error ? e.message : String(e) });
+const falha = (e: unknown): Resultado => ({ ok: false, mensagem: mensagemSegura(e, "conversas").mensagem });
 
 /** "Sugerir com IA": escreve a próxima mensagem, sem enviar. */
 export async function sugerirComIa(negocioId: string): Promise<Resultado> {
