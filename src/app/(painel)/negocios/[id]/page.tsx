@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { virarCliente } from "@/acoes/clientes";
-import { anotar, apagarNegocio, criarPrevia, editarNegocio, mudarEtapa, novaCobranca, publicarPreviaNoPages, statusPrevia } from "@/acoes/operacao";
+import { anotar, apagarNegocio, criarPrevia, diagnosticar, editarNegocio, mudarEtapa, novaCobranca, publicarPreviaNoPages, statusPrevia } from "@/acoes/operacao";
 import { Confirmar, Copiar, Enviar, Form } from "@/components/cliente";
 import { Expansivel, Gaveta } from "@/components/gaveta";
 import { CamposPrevia } from "@/components/gerar-previa";
@@ -94,6 +94,13 @@ export default async function Negocio({ params }: { params: Promise<{ id: string
                 <CamposPrevia modelos={listaModelos} />
               </Form>
             </Gaveta>
+            {n.site && (
+              <Form acao={diagnosticar.bind(null, n.id)} className="contents">
+                <Enviar className="btn btn-linha" pendente="Medindo o site…">
+                  <Globe className="h-4 w-4" /> Diagnosticar site
+                </Enviar>
+              </Form>
+            )}
             <Gaveta rotulo="Cobrar" icone="cobrar" botao="btn btn-linha" titulo={`Cobrar ${n.nome}`} descricao={checkout ? "O link sai pelo checkout ligado." : "Ligue um checkout em Conexões antes."}>
               <Form acao={novaCobranca} fecharAoSalvar className="flex flex-col gap-4">
                 <input type="hidden" name="negocioId" value={n.id} />
@@ -259,7 +266,7 @@ export default async function Negocio({ params }: { params: Promise<{ id: string
                 {n.eventos.map((e) => (
                   <li key={e.id} className="relative pb-4 pl-6 last:pb-0">
                     <span className={`absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full ring-4 ring-superficie ${e.tipo === "PAGAMENTO" ? "bg-ok" : e.tipo === "RESPOSTA_RECEBIDA" ? "bg-acao" : "bg-linha-forte"}`} />
-                    <p className="text-[14px] leading-snug">{e.texto}</p>
+                    <p className="whitespace-pre-line text-[14px] leading-snug">{e.texto}</p>
                     <p className="mt-0.5 text-[12px] text-tinta-3">
                       {e.agenteNome ?? AGENTES[e.agente] ?? e.agente} · {dataHora(e.criadoEm)}
                     </p>

@@ -12,6 +12,7 @@ import { db } from "@/lib/db";
 import { ehEtapa, ehMotivo } from "@/lib/etapas";
 import { criarNegocio, moverEtapa, registrarEvento } from "@/lib/negocios";
 import { gerarPrevia } from "@/lib/previas";
+import { diagnosticarSite } from "@/lib/diagnostico";
 import { apagarBuscaDaMemoria, guardarBusca, ligarAchado } from "@/lib/achados";
 import { buscarPorNome, buscarPorTipo, FONTES_RASTRO, NOME_FONTE, type Lugar, type ProvedorRastroId, type ResultadoRastro } from "@/lib/rastro";
 import { temSiteProprio } from "@/lib/site";
@@ -401,6 +402,17 @@ export async function criarPrevia(negocioId: string, _: Resultado, f: FormData):
     await gerarPrevia(negocioId, modeloId, valores, autor);
     revalidatePath(`/negocios/${negocioId}`);
     return { ok: true, mensagem: "Prévia gerada." };
+  } catch (e) {
+    return falha(e);
+  }
+}
+
+export async function diagnosticar(negocioId: string, _: Resultado): Promise<Resultado> {
+  const autor = await eu();
+  try {
+    await diagnosticarSite(negocioId, autor);
+    revalidatePath(`/negocios/${negocioId}`);
+    return { ok: true, mensagem: "Diagnóstico pronto: veja na linha do tempo." };
   } catch (e) {
     return falha(e);
   }
